@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DORIXONA — O‘zbekistonning Ishonchli Onlayn Dorixonasi</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.08); }
+    }
+    .animate-glow {
+      animation: pulseGlow 7s ease-in-out infinite;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP ANNOUNCEMENT BAR & HEADER                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <!-- Top Info Bar -->
+    <div class="bg-emerald-950 text-emerald-50 text-xs py-2 px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 font-medium">
+          <i data-lucide="truck" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+          <span id="t-freeDeliveryTop">200 000 so'mdan yuqori buyurtmalarga Toshkent bo'ylab BEPUL yetkazib berish!</span>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+          <a href="tel:+998712000000" class="hidden md:flex items-center gap-1.5 text-emerald-200 hover:text-white transition-colors">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span id="t-hotline">24/7 Farmatsevt:</span>
+            <strong class="font-semibold text-white">+998 71 200-00-00</strong>
+          </a>
+
+          <!-- Language Switcher (UZ / RU / EN) -->
+          <div class="flex items-center bg-emerald-900 rounded-lg p-0.5 border border-emerald-800" id="lang-switcher">
+            <button onclick="setLanguage('uz')" data-lang="uz" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-bold uppercase bg-emerald-500 text-white">UZ</button>
+            <button onclick="setLanguage('ru')" data-lang="ru" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-bold uppercase text-emerald-300 hover:text-white">RU</button>
+            <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-bold uppercase text-emerald-300 hover:text-white">EN</button>
+          </div>
+
+          <!-- Admin Panel Toggle -->
+          <button
+            id="admin-toggle-btn"
+            onclick="toggleAdminView()"
+            class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-bold transition-all bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-700"
+          >
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            <span id="t-adminPanel">Admin Panel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header Row -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Logo & Location Selector -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100" aria-label="Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-800 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 36 36" class="w-6 h-6 text-white" fill="none">
+              <rect x="14" y="5" width="8" height="26" rx="3" fill="currentColor" />
+              <rect x="5" y="14" width="26" height="8" rx="3" fill="currentColor" />
+              <path d="M23 9C27.5 9 30 12.5 30 16C26 16 23 13.5 23 9Z" fill="#A7F3D0" />
+            </svg>
+            <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-300 border-2 border-white"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold tracking-tight text-slate-900 leading-none font-display">
+              DORI<span class="text-emerald-600">XONA</span>
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-700/80 mt-0.5">
+              Online Pharmacy
+            </span>
+          </div>
+        </button>
+
+        <!-- Uzbekistan City / District Selector -->
+        <div class="relative hidden xl:block ml-2">
+          <button
+            onclick="toggleLocationDropdown()"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 text-xs font-medium text-slate-700 transition-colors"
+          >
+            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            <span id="selected-location-label" class="max-w-[175px] truncate">Toshkent sh., Yunusobod</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+          </button>
+
+          <div
+            id="location-dropdown"
+            class="hidden absolute left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50"
+          >
+            <div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              Yetkazib berish hududi
+            </div>
+            <div id="location-options"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Large Live Instant Search Bar -->
+      <div class="relative flex-1 max-w-2xl hidden md:block">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none"></i>
+          <input
+            id="desktop-search-input"
+            type="text"
+            oninput="handleLiveSearch(this.value)"
+            onfocus="handleLiveSearch(this.value)"
+            onkeydown="if(event.key==='Enter'){ closeSearchDropdown(); navigateTo('catalog'); }"
+            placeholder="Dori nomi, faol modda yoki brendni izlang..."
+            class="w-full pl-11 pr-24 py-2.5 bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-emerald-500 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all"
+          />
+          <button
+            onclick="closeSearchDropdown(); navigateTo('catalog');"
+            class="absolute right-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors"
+          >
+            Izlash
+          </button>
+        </div>
+
+        <!-- Instant Search Suggestions Dropdown -->
+        <div
+          id="search-suggestions-dropdown"
+          class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
+        ></div>
+      </div>
+
+      <!-- Right Action Buttons: Account, Wishlist, Cart -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button
+          onclick="openAccountOrAuth()"
+          class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-700 transition-colors"
+        >
+          <div id="header-user-avatar" class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs border border-emerald-200">
+            <i data-lucide="user" class="w-4 h-4"></i>
+          </div>
+          <div class="hidden lg:flex flex-col text-left">
+            <span class="text-[11px] text-slate-400 leading-none" id="header-user-sub">Profil</span>
+            <span class="text-xs font-bold text-slate-800 mt-0.5 max-w-[95px] truncate" id="header-user-name">Kirish</span>
+          </div>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button
+          onclick="openWishlistTab()"
+          class="relative p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition-colors"
+          aria-label="Sevimlilar"
+        >
+          <i data-lucide="heart" id="header-wishlist-icon" class="w-5 h-5"></i>
+          <span
+            id="header-wishlist-badge"
+            class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center"
+          >0</span>
+        </button>
+
+        <!-- Shopping Cart Trigger -->
+        <button
+          onclick="openCartDrawer()"
+          class="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all active:scale-95"
+        >
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <div class="hidden sm:flex flex-col text-left">
+            <span class="text-[10px] text-emerald-100 leading-none" id="t-cart">Savat</span>
+            <span class="text-xs font-bold tabular-nums mt-0.5" id="header-cart-total">0 so'm</span>
+          </div>
+          <span
+            id="header-cart-count"
+            class="min-w-[20px] h-5 px-1.5 rounded-full bg-white text-emerald-700 text-xs font-extrabold flex items-center justify-center tabular-nums"
+          >0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Category Navigation Bar -->
+    <nav class="hidden lg:block border-t border-slate-100 bg-white">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div id="desktop-category-nav" class="flex items-center gap-1 py-2 overflow-x-auto"></div>
+        <div class="flex items-center gap-2 text-xs text-emerald-700 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Toshkent: 45 daq yetkazish</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Search Input -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
+        <input
+          type="text"
+          oninput="state.searchQuery = this.value;"
+          onkeydown="if(event.key==='Enter') navigateTo('catalog')"
+          placeholder="Dori nomi yoki brendni izlang..."
+          class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500"
+        />
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 p-4 space-y-3">
+      <div>
+        <p class="text-[11px] font-bold text-slate-400 uppercase mb-1">Hudud</p>
+        <select onchange="selectLocation(this.value)" id="mobile-location-select" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold"></select>
+      </div>
+      <div id="mobile-category-grid" class="grid grid-cols-2 gap-2"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN DYNAMIC VIEWPORT CONTAINER                                    -->
+  <!-- ===================================================================== -->
+  <main id="app-main" class="flex-1"></main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. COMPREHENSIVE PHARMACY FOOTER                                      -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-900 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-slate-950 font-black text-lg">+</div>
+          <span class="text-xl font-extrabold text-white tracking-tight font-display">
+            DORI<span class="text-emerald-400">XONA</span>
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          O‘zbekistonning zamonaviy va ishonchli onlayn dorixona platformasi. Barcha dori vositalari davlat sertifikatiga ega va maxsus harorat sharoitida saqlanadi.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-white">Payme</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-white">Click</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-white">Uzcard</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-white">Humo</span>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <h4 class="text-sm font-extrabold text-white">Toifalar</h4>
+        <ul class="space-y-2 text-slate-400">
+          <li><button onclick="selectCategory('all')" class="hover:text-emerald-400">Barcha dorilar</button></li>
+          <li><button onclick="selectCategory('vitamins')" class="hover:text-emerald-400">Vitaminlar va BAA</button></li>
+          <li><button onclick="selectCategory('equipment')" class="hover:text-emerald-400">Tibbiy texnika</button></li>
+          <li><button onclick="selectCategory('baby')" class="hover:text-emerald-400">Bolalar mahsulotlari</button></li>
+          <li><button onclick="selectCategory('cosmetics')" class="hover:text-emerald-400">Dermokosmetika</button></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <h4 class="text-sm font-extrabold text-white">Mijozlar uchun</h4>
+        <ul class="space-y-2 text-slate-400">
+          <li><button onclick="navigateTo('catalog')" class="hover:text-emerald-400">Yetkazib berish shartlari</button></li>
+          <li><button onclick="navigateTo('catalog')" class="hover:text-emerald-400">e-Retsept bo‘yicha xarid</button></li>
+          <li><button onclick="openAccountOrAuth()" class="hover:text-emerald-400">Buyurtmani kuzatish</button></li>
+          <li><button onclick="toggleAdminView()" class="hover:text-emerald-400">Admin ERP Paneli</button></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <h4 class="text-sm font-extrabold text-white">Aloqa markazi (24/7)</h4>
+        <p class="text-lg font-extrabold text-emerald-400">+998 71 200-00-00</p>
+        <p class="text-slate-400">Toshkent sh., Yunusobod tumani, Amir Temur shoh ko‘chasi, 108-uy</p>
+        <p class="text-slate-500 text-[11px] pt-2">
+          Diqqat! Dori vositalarini qo‘llashdan avval shifokor bilan maslahatlashing va yo‘riqnomani diqqat bilan o‘qing.
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-900 py-5 px-4 text-center text-xs text-slate-500">
+      © 2026 DORIXONA Online Pharmacy Uzbekistan. Litsenziya № 004819-F. Barcha huquqlar himoyalangan.
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SLIDE-OVER SHOPPING CART DRAWER                                    -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-600"></i>
+          <h2 class="text-base font-extrabold text-slate-900">Savat (<span id="drawer-cart-count">0</span>)</h2>
+        </div>
+        <button onclick="closeCartDrawer()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div id="drawer-delivery-progress" class="px-5 py-3 bg-emerald-50/80 border-b border-emerald-100"></div>
+
+      <!-- Cart Items List -->
+      <div id="drawer-cart-items" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+      <!-- Cart Footer Totals & Promo -->
+      <div id="drawer-cart-footer" class="p-5 border-t border-slate-100 bg-slate-50/70 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. PRESCRIPTION (e-RETSEPT) VERIFICATION MODAL                        -->
+  <!-- ===================================================================== -->
+  <div id="rx-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-amber-200">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-2.5 text-amber-900">
+          <div class="w-10 h-10 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-700">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold">e-Retsept tekshiruvi (Rx)</h3>
+            <p id="rx-modal-product-name" class="text-xs text-amber-700 font-semibold"></p>
+          </div>
+        </div>
+        <button onclick="closeRxModal()" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        O‘zbekiston Respublikasi Sog‘liqni saqlash vazirligi talablariga muvofiq, ushbu dori vositasini xarid qilish uchun shifokor bergan <strong>elektron retsept (e-Retsept) raqamini</strong> kiriting yoki retsept rasmini yuklang.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">e-Retsept raqami (kamida 6 belgi)</label>
+          <input
+            id="rx-code-input"
+            type="text"
+            placeholder="Masalan: UZ-RX-2026-8412"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <label class="flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-dashed border-slate-200 hover:border-emerald-400 cursor-pointer text-xs font-semibold text-slate-600">
+          <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i>
+          <span id="rx-file-label">Yoki retsept blankasi rasmini yuklang (JPG, PDF)</span>
+          <input
+            type="file"
+            accept="image/*,.pdf"
+            class="hidden"
+            onchange="if(this.files[0]) document.getElementById('rx-file-label').textContent = this.files[0].name;"
+          />
+        </label>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeRxModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">
+          Bekor qilish
+        </button>
+        <button onclick="confirmRxVerification()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+          Tasdiqlash va savatga
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. QUICK VIEW / PRODUCT DETAILS MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="quickview-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="quickview-modal-content" class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. AUTH LOGIN / REGISTER MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-extrabold text-slate-900 font-display">DORI<span class="text-emerald-600">XONA</span></span>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900">Shaxsiy kabinetga kirish</h3>
+        <p class="text-xs text-slate-500 mt-1">Buyurtmalar tarixi, e-Retseptlar va sevimli dorilarni boshqaring.</p>
+      </div>
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ism-familiyangiz</label>
+          <input id="auth-name-input" type="text" value="Azizbek Yusupov" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Telefon raqamingiz</label>
+          <input id="auth-phone-input" type="tel" value="+998 (90) 123-45-67" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/20">
+          Tasdiqlash va kirish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. ADMIN ADD / EDIT MEDICINE MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="admin-product-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <form onsubmit="handleAdminSaveProduct(event)" class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="admin-modal-title" class="text-lg font-extrabold text-slate-900">Yangi dori qo‘shish</h3>
+        <button type="button" onclick="closeAdminProductModal()" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <input type="hidden" id="admin-prod-id" />
+      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+        <div class="sm:col-span-2">
+          <label class="font-bold text-slate-700 block mb-1">Dori vositasi nomi *</label>
+          <input id="admin-prod-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Toifa</label>
+          <select id="admin-prod-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <option value="all">Barcha dorilar</option>
+            <option value="vitamins">Vitaminlar va BAA</option>
+            <option value="personal-care">Shaxsiy gigiyena</option>
+            <option value="baby">Bolalar mahsulotlari</option>
+            <option value="equipment">Tibbiy texnika</option>
+            <option value="cosmetics">Kosmetika</option>
+            <option value="first-aid">Birinchi yordam</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Brend *</label>
+          <input id="admin-prod-brand" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Narxi (so‘m) *</label>
+          <input id="admin-prod-price" type="number" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Eski narxi (chegirma uchun)</label>
+          <input id="admin-prod-oldprice" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Ombor zaxirasi (dona) *</label>
+          <input id="admin-prod-stock" type="number" required value="30" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200" />
+        </div>
+        <div class="flex items-center pt-5">
+          <label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+            <input id="admin-prod-rx" type="checkbox" class="accent-emerald-600 w-4 h-4" />
+            <span>Retsept bilan (e-Retsept)</span>
+          </label>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button" onclick="closeAdminProductModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Bekor qilish</button>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Saqlash</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FLOATING TOAST NOTIFICATIONS                                       -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 10. APPLICATION JAVASCRIPT ENGINE                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // A. LOCALIZATION DICTIONARY (UZ / RU / EN)
+    // -----------------------------------------------------------------------
+    const TRANSLATIONS = {
+      uz: {
+        freeDeliveryTop: "200 000 so'mdan yuqori buyurtmalarga Toshkent bo'ylab BEPUL yetkazib berish!",
+        hotline: "24/7 Farmatsevt:",
+        adminPanel: "Admin Panel",
+        storefront: "Do'konga qaytish",
+        cart: "Savat",
+        heroBadge: "100% Sertifikatlangan dori vositalari",
+        heroTitle: "Sog‘lig‘ingiz uchun hamma narsa bir joyda!",
+        heroSubtitle: "O'zbekiston bo'ylab ishonchli va tezkor onlayn dorixona. Original dorilar, vitaminlar va tibbiy texnikani uyingizgacha 45 daqiqada yetkazib beramiz.",
+        shopNow: "Xarid qilish",
+        viewCatalog: "Katalogni ko‘rish",
+        popularCategories: "Ommabop toifalar",
+        bestSellers: "Eng ko‘p sotilgan dorilar",
+        specialOffers: "Kun aksiyalari va maxsus chegirmalar",
+        whyChooseUs: "Nima uchun aynan DORIXONA?",
+        addToCart: "Savatga",
+        inStock: "Sotuvda mavjud",
+        outOfStock: "Sotuvda yo'q",
+        rxBadge: "Retsept bilan",
+      },
+      ru: {
+        freeDeliveryTop: "БЕСПЛАТНАЯ доставка по Ташкенту при заказе от 200 000 сум!",
+        hotline: "Фармацевт 24/7:",
+        adminPanel: "Админ Панель",
+        storefront: "В магазин",
+        cart: "Корзина",
+        heroBadge: "100% Сертифицированные препараты",
+        heroTitle: "Всё для вашего здоровья в одном месте!",
+        heroSubtitle: "Надежная онлайн-аптека по всему Узбекистану. Оригинальные лекарства, витамины и медтехника с доставкой до двери за 45 минут.",
+        shopNow: "Купить сейчас",
+        viewCatalog: "Смотреть каталог",
+        popularCategories: "Популярные категории",
+        bestSellers: "Хиты продаж",
+        specialOffers: "Акции дня и специальные скидки",
+        whyChooseUs: "Почему выбирают DORIXONA?",
+        addToCart: "В корзину",
+        inStock: "В наличии",
+        outOfStock: "Нет в наличии",
+        rxBadge: "По рецепту",
+      },
+      en: {
+        freeDeliveryTop: "FREE delivery across Tashkent on orders over 200,000 UZS!",
+        hotline: "24/7 Pharmacist:",
+        adminPanel: "Admin Panel",
+        storefront: "Back to Store",
+        cart: "Cart",
+        heroBadge: "100% Certified Medications",
+        heroTitle: "Everything for your health in one place!",
+        heroSubtitle: "Trusted online pharmacy across Uzbekistan. Original medications, vitamins, and medical devices delivered to your door in 45 minutes.",
+        shopNow: "Shop Now",
+        viewCatalog: "Browse Catalog",
+        popularCategories: "Popular Categories",
+        bestSellers: "Best-Selling Products",
+        specialOffers: "Special Offers & Daily Deals",
+        whyChooseUs: "Why Choose DORIXONA?",
+        addToCart: "Add to Cart",
+        inStock: "In Stock",
+        outOfStock: "Out of Stock",
+        rxBadge: "Prescription (Rx)",
+      },
+    };
+
+    const CATEGORIES = [
+      { id: 'all', name: 'Barcha dorilar', icon: 'pill', color: 'from-emerald-500 to-teal-600' },
+      { id: 'vitamins', name: 'Vitaminlar va BAA', icon: 'sparkles', color: 'from-amber-400 to-orange-500' },
+      { id: 'personal-care', name: 'Shaxsiy gigiyena', icon: 'heart-pulse', color: 'from-cyan-500 to-blue-600' },
+      { id: 'baby', name: 'Bolalar mahsulotlari', icon: 'baby', color: 'from-pink-400 to-rose-500' },
+      { id: 'equipment', name: 'Tibbiy texnika', icon: 'activity', color: 'from-indigo-500 to-purple-600' },
+      { id: 'cosmetics', name: 'Kosmetika', icon: 'sparkle', color: 'from-teal-400 to-emerald-600' },
+      { id: 'first-aid', name: 'Birinchi yordam', icon: 'stethoscope', color: 'from-red-500 to-rose-600' },
+      { id: 'promotions', name: 'Aksiyalar', icon: 'tag', color: 'from-emerald-600 to-green-800' },
+    ];
+
+    const LOCATIONS = [
+      'Toshkent sh., Yunusobod',
+      'Toshkent sh., Mirzo Ulug‘bek',
+      'Toshkent sh., Chilonzor',
+      'Toshkent sh., Shayxontohur',
+      'Samarqand shahri',
+      'Buxoro shahri',
+      'Farg‘ona shahri',
+      'Andijon shahri',
+      'Namangan shahri',
+    ];
+
+    // -----------------------------------------------------------------------
+    // B. SEED DATABASE (UZBEKISTAN PHARMACY CATALOG & ORDERS)
+    // -----------------------------------------------------------------------
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'p-1',
+        name: 'Nurofen Ekspress Forte 400 mg №12',
+        subtitle: 'Tez ta’sir qiluvchi yumshoq kapsulalar • Bosh, tish va mushak og‘rig‘iga qarshi',
+        category: 'all',
+        brand: 'Reckitt',
+        manufacturer: 'Reckitt Benckiser Healthcare',
+        country: 'Buyuk Britaniya',
+        price: 64000,
+        oldPrice: 75000,
+        discountPercent: 15,
+        rating: 4.9,
+        reviewCount: 214,
+        stock: 58,
+        isPrescription: false,
+        isBestSeller: true,
+        isPromo: true,
+        packaging: 'box',
+        accent: '#E11D48',
+        activeIngredient: 'Ibuprofen 400 mg',
+        description: 'Nurofen Ekspress Forte tarkibidagi suyuq ibuprofen tez so‘riladi va 15 daqiqa ichida og‘riq hamda yuqori tana haroratini bartaraf etadi.',
+        composition: '1 kapsula tarkibida: Ibuprofen 400 mg, makrogol 600, kaliy gidroksid, jelatin.',
+        usage: 'Kattalar va 12 yoshdan oshgan bolalar uchun 1 kapsuladan suv bilan ichiladi. Sutkasiga 3 kapsuladan oshmasin.',
+        contraindications: 'Oshqozon-ichak yarasi, NYAQV larga allergiya, homiladorlikning III trimestri.',
+        reviews: [
+          { author: 'Dilnoza Karimova', city: 'Toshkent', rating: 5, date: '2026-12-01', comment: 'Bosh og‘rig‘ini 15 daqiqada qoldiradi, original mahsulot!' }
+        ]
+      },
+      {
+        id: 'p-2',
+        name: 'Solgar Vitamin D3 5000 IU (125 mkg) №60',
+        subtitle: 'Immunitet, suyaklar va energiya muvozanati uchun yuqori dozali D3',
+        category: 'vitamins',
+        brand: 'Solgar',
+        manufacturer: 'Solgar Inc.',
+        country: 'AQSH',
+        price: 268000,
+        oldPrice: 315000,
+        discountPercent: 15,
+        rating: 4.9,
+        reviewCount: 189,
+        stock: 34,
+        isPrescription: false,
+        isBestSeller: true,
+        isPromo: true,
+        packaging: 'bottle',
+        accent: '#D97706',
+        activeIngredient: 'Xolekalsiferol (Vitamin D3) 5000 XB',
+        description: 'Solgar Vitamin D3 organizmda kalsiy so‘rilishini kuchaytiradi, immun hujayralar faolligini oshiradi va surunkali charchoqni kamaytiradi.',
+        composition: 'Vitamin D3 (xolekalsiferol) 125 mkg (5000 XB), kungaboqar yog‘i, jelatin, o‘simlik glitserini.',
+        usage: 'Kattalar uchun kuniga 1 kapsuladan ovqat paytida ichiladi.',
+        contraindications: 'Giperkalsiyemiya, D gipervitaminozi, komponentlarga yuqori sezuvchanlik.',
+        reviews: [
+          { author: 'Sardor Alimov', city: 'Samarqand', rating: 5, date: '2026-11-28', comment: 'Tahlillarimdan keyin shifokor yozib berdi, 1 oyda natija zo‘r bo‘ldi.' }
+        ]
+      },
+      {
+        id: 'p-3',
+        name: 'Amoksiklav 875 mg + 125 mg №14',
+        subtitle: 'Plyonka qobiqli tabletkalar • Keng spektrli antibakterial preparat',
+        category: 'all',
+        brand: 'Sandoz',
+        manufacturer: 'Lek Pharmaceuticals d.d.',
+        country: 'Sloveniya',
+        price: 96000,
+        rating: 4.9,
+        reviewCount: 112,
+        stock: 27,
+        isPrescription: true,
+        isBestSeller: true,
+        isPromo: false,
+        packaging: 'box',
+        accent: '#DC2626',
+        activeIngredient: 'Amoksitsillin 875 mg + Klavulan kislotasi 125 mg',
+        description: 'Yuqori va quyi nafas yo‘llari, LOR a’zolari va siydik yo‘llari bakterial infeksiyalarini davolash uchun zamonaviy antibiotik.',
+        composition: 'Har bir tabletka: Amoksitsillin 875 mg, Klavulan kislotasi 125 mg.',
+        usage: 'Faqat shifokor retsepti (e-Retsept) bo‘yicha! Har 12 soatda 1 tabletkadan ovqat boshida ichiladi.',
+        contraindications: 'Penitsillinlarga allergiya, jigar yetishmovchiligi. Shifokor retseptisiz sotilmaydi!',
+        reviews: []
+      },
+      {
+        id: 'p-4',
+        name: 'Omron M2 Basic Avtomatik Tonometr',
+        subtitle: 'Intellisense texnologiyasi • Adapter va manjeta (22-32 sm) jamlangan',
+        category: 'equipment',
+        brand: 'Omron',
+        manufacturer: 'Omron Healthcare Co., Ltd.',
+        country: 'Yaponiya',
+        price: 590000,
+        oldPrice: 695000,
+        discountPercent: 15,
+        rating: 5.0,
+        reviewCount: 245,
+        stock: 18,
+        isPrescription: false,
+        isBestSeller: true,
+        isPromo: true,
+        packaging: 'device',
+        accent: '#0284C7',
+        activeIngredient: 'Ossillometrik qon bosimi o‘lchash tizimi',
+        description: 'Yaponiya sifati asosidagi avtomatik tonometr. Intellisense texnologiyasi qo‘lni siqmasdan aniq arterial bosim va pulsni o‘lchaydi.',
+        composition: 'Elektron blok, manjeta (22-32 sm), tarmoq adapteri, 4 ta AA batareya, 5 yillik rasmiy kafolat.',
+        usage: 'Manjetani tirsakdan 1-2 sm yuqoriga taqing va START tugmasini bosing.',
+        contraindications: 'Og‘ir aritmiya holatlarida shifokor maslahati zarur.',
+        reviews: [
+          { author: 'Rustam Qodirov', city: 'Toshkent', rating: 5, date: '2026-12-02', comment: 'Ota-onam uchun oldim, juda aniq va ishlatish oson.' }
+        ]
+      },
+      {
+        id: 'p-5',
+        name: 'La Roche-Posay Cicaplast Baume B5+ 40 ml',
+        subtitle: 'Terini tez tiklovchi va tinchlantiruvchi dermatologik balzam',
+        category: 'cosmetics',
+        brand: 'La Roche-Posay',
+        manufacturer: "L'Oréal Active Cosmetics",
+        country: 'Fransiya',
+        price: 235000,
+        oldPrice: 275000,
+        discountPercent: 15,
+        rating: 4.9,
+        reviewCount: 176,
+        stock: 31,
+        isPrescription: false,
+        isBestSeller: true,
+        isPromo: true,
+        packaging: 'tube',
+        accent: '#0EA5E9',
+        activeIngredient: 'Pantenol 5% + Madecassoside + Tribioma',
+        description: 'Ta’sirlangan, quruq va shikastlangan terini birinchi kunlardanoq tiklaydi, qizarishni ketkazadi va teri mikrobiomini himoyalaydi.',
+        composition: 'Aqua, Panthenol 5%, Madecassoside, Shea Butter, Zinc Gluconate, La Roche-Posay Termik suvi.',
+        usage: 'Toza va quruq teriga kuniga 2 marta yupqa qatlam qilib surtiladi. Chaqaloqlar va kattalar uchun mos.',
+        contraindications: 'Ko‘z ichiga tushishidan saqlaning.',
+        reviews: []
+      },
+      {
+        id: 'p-6',
+        name: 'Huggies Elite Soft 3 (5-9 kg) 80 dona',
+        subtitle: 'Yumshoq nafas oluvchi tagliklar • Chaqaloqlar nozik terisi uchun',
+        category: 'baby',
+        brand: 'Kimberly-Clark',
+        manufacturer: 'Kimberly-Clark Corp.',
+        country: 'Germaniya',
+        price: 185000,
+        rating: 4.9,
+        reviewCount: 142,
+        stock: 44,
+        isPrescription: false,
+        isBestSeller: false,
+        isPromo: false,
+        packaging: 'box',
+        accent: '#EC4899',
+        activeIngredient: '100% tabiiy paxta va gipoallergen qatlam',
+        description: 'Chaqaloq terisini qizarish va namlikdan 12 soatgacha himoyalovchi yumshoq yostiqchali premium tagliklar.',
+        composition: 'Tabiiy sellyuloza, yumshoq to‘qilmagan mato, namlik indikatori.',
+        usage: 'Har 3-4 soatda yoki to‘lganda almashtiring.',
+        contraindications: 'Individual sezuvchanlik.',
+        reviews: []
+      },
+      {
+        id: 'p-7',
+        name: 'Nimesil 100 mg №30 Granulalar',
+        subtitle: 'Suspenziya tayyorlash uchun paketlar • Yallig‘lanish va kuchli og‘riqqa qarshi',
+        category: 'all',
+        brand: 'Berlin-Chemie',
+        manufacturer: 'Berlin-Chemie AG',
+        country: 'Germaniya',
+        price: 114000,
+        rating: 4.8,
+        reviewCount: 98,
+        stock: 36,
+        isPrescription: true,
+        isBestSeller: true,
+        isPromo: false,
+        packaging: 'box',
+        accent: '#DC2626',
+        activeIngredient: 'Nimesulid 100 mg',
+        description: 'Tish og‘rig‘i, bo‘g‘im va bel og‘riqlari hamda o‘tkir yallig‘lanish jarayonlarida qo‘llaniladigan nosteroid vosita.',
+        composition: '1 paket (2 g) tarkibida: Nimesulid 100 mg, apelsin aromatizatori.',
+        usage: 'Shifokor retsepti asosida! 1 paketni 100 ml iliq suvda eritib ovqatdan keyin ichiladi.',
+        contraindications: 'Oshqozon yarasi, 12 yoshgacha bolalar, homiladorlik. Retsept bilan beriladi!',
+        reviews: []
+      },
+      {
+        id: 'p-8',
+        name: 'Enterol 250 mg №20 Kapsula',
+        subtitle: 'Ichak mikroflorasini tiklovchi probiotik • Antibiotiklar bilan birga',
+        category: 'all',
+        brand: 'Biocodex',
+        manufacturer: 'Biocodex',
+        country: 'Fransiya',
+        price: 128000,
+        rating: 4.9,
+        reviewCount: 154,
+        stock: 49,
+        isPrescription: false,
+        isBestSeller: true,
+        isPromo: false,
+        packaging: 'box',
+        accent: '#059669',
+        activeIngredient: 'Saccharomyces boulardii CNCM I-745 250 mg',
+        description: 'Diareyani to‘xtatuvchi va antibiotiklar qabul qilish davrida ichak mikroflorasini himoyalovchi fransuz probiotigi.',
+        composition: 'Liofilizatsiyalangan Saccharomyces boulardii 250 mg, laktoza monogidrati.',
+        usage: 'Kattalar uchun kuniga 1-2 kapsuladan 2 marta ovqatdan 1 soat oldin ichiladi.',
+        contraindications: 'Markaziy vena kateteri mavjudligi, komponentlarga allergiya.',
+        reviews: []
+      },
+      {
+        id: 'p-9',
+        name: 'Supradin Immunitet Shivirloq №15',
+        subtitle: 'Vitamin C 1000 mg + Sink + D3 • Virusli mavsumda kuchli himoya',
+        category: 'vitamins',
+        brand: 'Bayer',
+        manufacturer: 'Bayer Consumer Care AG',
+        country: 'Shveysariya',
+        price: 132000,
+        oldPrice: 155000,
+        discountPercent: 15,
+        rating: 4.8,
+        reviewCount: 168,
+        stock: 52,
+        isPrescription: false,
+        isBestSeller: true,
+        isPromo: true,
+        packaging: 'bottle',
+        accent: '#EA580C',
+        activeIngredient: 'Vitamin C 1000 mg + Sink 10 mg + Vitamin D3',
+        description: 'Uch tomonlama immun formula: organizmning viruslarga qarshi chidamliligini oshiradi va quvvat bag‘ishlaydi.',
+        composition: 'Askorbin kislotasi 1000 mg, Sink sitrat 10 mg, Xolekalsiferol 10 mkg.',
+        usage: '1 tabletkani 1 stakan (200 ml) suvda eritib, kuniga 1 marta iching.',
+        contraindications: '12 yoshgacha bolalar, buyrak-tosh kasalligi.',
+        reviews: []
+      },
+      {
+        id: 'p-10',
+        name: 'Accu-Chek Active Glyukometr To‘plami',
+        subtitle: 'Qondagi qand miqdorini 5 soniyada aniq o‘lchovchi nemis qurilmasi',
+        category: 'equipment',
+        brand: 'Roche',
+        manufacturer: 'Roche Diabetes Care GmbH',
+        country: 'Germaniya',
+        price: 345000,
+        oldPrice: 395000,
+        discountPercent: 13,
+        rating: 4.9,
+        reviewCount: 131,
+        stock: 22,
+        isPrescription: false,
+        isBestSeller: false,
+        isPromo: true,
+        packaging: 'device',
+        accent: '#4F46E5',
+        activeIngredient: 'Fotometrik glyukoza o‘lchash tizimi',
+        description: 'Atigi 1-2 mkl qon tomchisi yordamida 5 soniyada laboratoriya aniqligidagi natijani beruvchi zamonaviy glyukometr.',
+        composition: 'Accu-Chek Active glyukometri, Softclix ruchkasi, 10 ta lanset, 10 ta test-poloska, g‘ilof.',
+        usage: 'Test-poloskani qurilmaga joylashtiring va barmoq uchidan olingan tomchini tegizing.',
+        contraindications: 'Yo‘q.',
+        reviews: []
+      },
+      {
+        id: 'p-11',
+        name: 'Sensodyne Pronamel Tish Pastasi 75 ml',
+        subtitle: 'Sezuvchan tishlar emalini tiklovchi va mustahkamlovchi pasta',
+        category: 'personal-care',
+        brand: 'Haleon',
+        manufacturer: 'GSK Consumer Healthcare',
+        country: 'Buyuk Britaniya',
+        price: 54000,
+        rating: 4.8,
+        reviewCount: 87,
+        stock: 65,
+        isPrescription: false,
+        isBestSeller: false,
+        isPromo: false,
+        packaging: 'tube',
+        accent: '#0D9488',
+        activeIngredient: 'Natriy ftorid 1450 ppm + Kaliy nitrat',
+        description: 'Sovuq va issiq ichimliklarga bo‘lgan og‘riqli sezuvchanlikni kamaytiradi va tish emalini minerallar bilan to‘yintiradi.',
+        composition: 'Potassium Nitrate, Sodium Fluoride, Hydrated Silica.',
+        usage: 'Kuniga 2 marta 2 daqiqa davomida tishlarni tozalang.',
+        contraindications: '12 yoshgacha bolalar.',
+        reviews: []
+      },
+      {
+        id: 'p-12',
+        name: 'Uy va Avtomobil Uchun Tibbiy Aptechka',
+        subtitle: '32 turdagi steril bog‘lov, antiseptik va shoshilinch yordam vositalari',
+        category: 'first-aid',
+        brand: 'DORIXONA Care',
+        manufacturer: 'Medtexnika Pharm UZ',
+        country: 'O‘zbekiston',
+        price: 145000,
+        oldPrice: 170000,
+        discountPercent: 15,
+        rating: 4.9,
+        reviewCount: 94,
+        stock: 38,
+        isPrescription: false,
+        isBestSeller: false,
+        isPromo: true,
+        packaging: 'box',
+        accent: '#10B981',
+        activeIngredient: 'Kompleks birinchi tibbiy yordam jamlanmasi',
+        description: 'O‘zbekiston Sog‘liqni saqlash vazirligi standartlariga mos to‘liq birinchi yordam to‘plami.',
+        composition: 'Steril bintlar, xlorgeksidin, vodorod peroksid, jgut, leykoplastirlar, termometr, tibbiy qaychi.',
+        usage: 'Kichik jarohatlar va favqulodda holatlarda birinchi yordam ko‘rsatish uchun.',
+        contraindications: 'Yaroqlilik muddatini tekshiring.',
+        reviews: []
+      }
+    ];
+
+    const INITIAL_ORDERS = [
+      {
+        id: 'DRX-2026-7419',
+        date: '2026-12-05 14:22',
+        customerName: 'Azizbek Yusupov',
+        phone: '+998 (90) 123-45-67',
+        city: 'Toshkent sh.',
+        address: 'Yunusobod tumani, 4-kvartal, 18-uy, 42-xonadon',
+        deliveryMethod: 'express',
+        paymentMethod: 'payme',
+        items: [
+          { productId: 'p-2', name: 'Solgar Vitamin D3 5000 IU (125 mkg) №60', price: 268000, quantity: 1 },
+          { productId: 'p-1', name: 'Nurofen Ekspress Forte 400 mg №12', price: 64000, quantity: 1 },
+        ],
+        subtotal: 332000,
+        discount: 0,
+        deliveryFee: 0,
+        total: 332000,
+        status: 'Yetkazildi',
+      },
+      {
+        id: 'DRX-2026-8104',
+        date: '2026-12-07 11:05',
+        customerName: 'Madina Akbarova',
+        phone: '+998 (93) 555-88-99',
+        city: 'Toshkent sh.',
+        address: 'Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li 105',
+        deliveryMethod: 'express',
+        paymentMethod: 'click',
+        items: [
+          { productId: 'p-4', name: 'Omron M2 Basic Avtomatik Tonometr', price: 590000, quantity: 1 },
+        ],
+        subtotal: 590000,
+        discount: 59000,
+        deliveryFee: 0,
+        total: 531000,
+        status: 'Kuryerda',
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // C. PERSISTENT APPLICATION STATE
+    // -----------------------------------------------------------------------
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    const state = {
+      lang: 'uz',
+      view: 'home', // 'home' | 'catalog' | 'checkout' | 'account' | 'admin'
+      location: LOCATIONS[0],
+      products: loadStorage('dorixona_html_products_v1', INITIAL_PRODUCTS),
+      cart: loadStorage('dorixona_html_cart_v1', []),
+      wishlist: loadStorage('dorixona_html_wishlist_v1', ['p-2', 'p-4']),
+      orders: loadStorage('dorixona_html_orders_v1', INITIAL_ORDERS),
+      user: loadStorage('dorixona_html_user_v1', null),
+      promo: null, // { code, type, value }
+      // Catalog filters
+      searchQuery: '',
+      selectedCategory: 'all',
+      selectedBrands: [],
+      maxPrice: 1000000,
+      rxFilter: 'all', // 'all' | 'otc' | 'rx'
+      inStockOnly: false,
+      sortBy: 'popular',
+      viewMode: 'grid', // 'grid' | 'list'
+      catalogPage: 1,
+      // Account tab
+      accountTab: 'orders',
+      // Admin tab
+      adminTab: 'analytics',
+      // Pending Rx verification product
+      pendingRxProductId: null,
+      // Countdown timer
+      countdown: { hours: 6, minutes: 42, seconds: 19 },
+    };
+
+    function saveAllStorage() {
+      try {
+        localStorage.setItem('dorixona_html_products_v1', JSON.stringify(state.products));
+        localStorage.setItem('dorixona_html_cart_v1', JSON.stringify(state.cart));
+        localStorage.setItem('dorixona_html_wishlist_v1', JSON.stringify(state.wishlist));
+        localStorage.setItem('dorixona_html_orders_v1', JSON.stringify(state.orders));
+        if (state.user) localStorage.setItem('dorixona_html_user_v1', JSON.stringify(state.user));
+        else localStorage.removeItem('dorixona_html_user_v1');
+      } catch (e) {}
+    }
+
+    function formatUZS(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+    }
+
+    function t(key) {
+      return (TRANSLATIONS[state.lang] && TRANSLATIONS[state.lang][key]) || TRANSLATIONS.uz[key] || key;
+    }
+
+    // -----------------------------------------------------------------------
+    // D. CUSTOM SVG PHARMACEUTICAL PACKAGING ARTWORK GENERATOR
+    // -----------------------------------------------------------------------
+    function getProductSVG(product, sizeClass = 'w-36 h-36') {
+      const c = product.accent || '#10B981';
+      if (product.packaging === 'bottle') {
+        return `
+          <svg viewBox="0 0 180 180" class="${sizeClass}" fill="none">
+            <circle cx="90" cy="94" r="68" fill="${c}" fill-opacity="0.1"/>
+            <rect x="64" y="24" width="52" height="18" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="69" y="42" width="42" height="10" fill="#E2E8F0"/>
+            <rect x="52" y="50" width="76" height="104" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="54" y="68" width="72" height="66" fill="${c}" fill-opacity="0.12"/>
+            <rect x="54" y="68" width="72" height="15" fill="${c}"/>
+            <text x="90" y="79" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="sans-serif">${product.brand.toUpperCase().slice(0,12)}</text>
+            <circle cx="90" cy="105" r="14" fill="#FFFFFF"/>
+            <path d="M90 98V112M83 105H97" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+            <rect x="66" y="124" width="48" height="4" rx="2" fill="${c}" fill-opacity="0.5"/>
+          </svg>`;
+      }
+      if (product.packaging === 'device') {
+        return `
+          <svg viewBox="0 0 180 180" class="${sizeClass}" fill="none">
+            <circle cx="90" cy="92" r="68" fill="${c}" fill-opacity="0.1"/>
+            <rect x="44" y="34" width="92" height="112" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+            <rect x="56" y="48" width="68" height="46" rx="8" fill="#0F172A"/>
+            <text x="64" y="68" fill="#34D399" font-size="14" font-weight="800" font-family="monospace">118/76</text>
+            <text x="64" y="84" fill="#38BDF8" font-size="10" font-weight="700" font-family="monospace">♥ 72 BPM</text>
+            <circle cx="90" cy="118" r="14" fill="${c}"/>
+            <path d="M90 111V119" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`;
+      }
+      if (product.packaging === 'tube') {
+        return `
+          <svg viewBox="0 0 180 180" class="${sizeClass}" fill="none">
+            <circle cx="90" cy="92" r="68" fill="${c}" fill-opacity="0.1"/>
+            <path d="M58 32H122L112 132H68L58 32Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="58" y="32" width="64" height="10" fill="#E2E8F0"/>
+            <path d="M62 64H118L115 96H65L62 64Z" fill="${c}"/>
+            <text x="90" y="83" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800" font-family="sans-serif">${product.brand.toUpperCase().slice(0,12)}</text>
+            <rect x="74" y="132" width="32" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 180 180" class="${sizeClass}" fill="none">
+          <circle cx="90" cy="92" r="68" fill="${c}" fill-opacity="0.1"/>
+          <path d="M36 52L52 38H144L128 52H36Z" fill="#E2E8F0"/>
+          <path d="M128 52L144 38V128L128 142V52Z" fill="#CBD5E1"/>
+          <rect x="36" y="52" width="92" height="90" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M36 58C36 54.6863 38.6863 52 42 52H122C125.314 52 128 54.6863 128 58V74H36V58Z" fill="${c}"/>
+          <text x="46" y="66" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="sans-serif">${product.brand.toUpperCase().slice(0,14)}</text>
+          <rect x="46" y="84" width="24" height="24" rx="6" fill="${c}" fill-opacity="0.14"/>
+          <path d="M58 90V102M52 96H64" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="78" y="86" width="38" height="6" rx="3" fill="#334155"/>
+          <rect x="78" y="96" width="28" height="5" rx="2.5" fill="#94A3B8"/>
+          <rect x="46" y="120" width="72" height="10" rx="5" fill="${c}" fill-opacity="0.15"/>
+          <circle cx="56" cy="125" r="3" fill="${c}"/>
+          <circle cx="66" cy="125" r="3" fill="${c}"/>
+          <circle cx="76" cy="125" r="3" fill="${c}"/>
+        </svg>`;
+    }
+
+    // -----------------------------------------------------------------------
+    // E. TOAST NOTIFICATIONS
+    // -----------------------------------------------------------------------
+    function showToast(title, subtitle = '', type = 'success') {
+      const container = document.getElementById('toast-container');
+      const id = 'toast-' + Date.now() + Math.random().toString(36).slice(2, 6);
+      const dotColor = type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-rose-400' : 'bg-amber-400';
+
+      const el = document.createElement('div');
+      el.id = id;
+      el.className = 'pointer-events-auto bg-slate-900 text-white rounded-2xl p-4 shadow-2xl border border-slate-800 flex items-start gap-3 transition-all duration-300';
+      el.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${dotColor}"></span>
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-extrabold">${title}</p>
+          ${subtitle ? `<p class="text-[11px] text-slate-300 mt-0.5 truncate">${subtitle}</p>` : ''}
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    // -----------------------------------------------------------------------
+    // F. CART, WISHLIST & RX PRESCRIPTION LOGIC
+    // -----------------------------------------------------------------------
+    function getCartTotals() {
+      let totalItems = 0;
+      let subtotal = 0;
+      const items = [];
+      state.cart.forEach(entry => {
+        const prod = state.products.find(p => p.id === entry.productId);
+        if (prod) {
+          totalItems += entry.quantity;
+          subtotal += prod.price * entry.quantity;
+          items.push({ ...entry, product: prod });
+        }
+      });
+      let discount = 0;
+      if (state.promo && subtotal > 0) {
+        discount = state.promo.type === 'percent'
+          ? Math.round((subtotal * state.promo.value) / 100)
+          : Math.min(state.promo.value, subtotal);
+      }
+      const deliveryFee = (subtotal - discount >= 200000 || subtotal === 0) ? 0 : 15000;
+      return { items, totalItems, subtotal, discount, deliveryFee, total: Math.max(0, subtotal - discount + deliveryFee) };
+    }
+
+    function addToCart(productId, qty = 1, verifiedRxCode = null) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      if (prod.stock <= 0) {
+        showToast('Mahsulot sotuvda tugagan', prod.name, 'error');
+        return;
+      }
+
+      if (prod.isPrescription && !verifiedRxCode) {
+        const existing = state.cart.find(c => c.productId === productId && c.rxCode);
+        if (!existing) {
+          state.pendingRxProductId = productId;
+          document.getElementById('rx-modal-product-name').textContent = prod.name;
+          document.getElementById('rx-code-input').value = '';
+          document.getElementById('rx-file-label').textContent = 'Yoki retsept blankasi rasmini yuklang (JPG, PDF)';
+          document.getElementById('rx-modal-backdrop').classList.remove('hidden');
+          lucide.createIcons();
+          return;
+        }
+      }
+
+      const existingIdx = state.cart.findIndex(c => c.productId === productId);
+      if (existingIdx > -1) {
+        state.cart[existingIdx].quantity = Math.min(prod.stock, state.cart[existingIdx].quantity + qty);
+        if (verifiedRxCode) state.cart[existingIdx].rxCode = verifiedRxCode;
+      } else {
+        state.cart.push({
+          productId,
+          quantity: Math.min(prod.stock, qty),
+          rxCode: verifiedRxCode || undefined,
+        });
+      }
+
+      saveAllStorage();
+      updateHeaderBadges();
+      renderCartDrawerContent();
+      renderCurrentView();
+      showToast('Savatga qo‘shildi', `${prod.name} (${qty} dona)`, 'success');
+    }
+
+    function confirmRxVerification() {
+      const code = document.getElementById('rx-code-input').value.trim();
+      const fileLabel = document.getElementById('rx-file-label').textContent;
+      const hasFile = !fileLabel.startsWith('Yoki retsept');
+      if (code.length < 4 && !hasFile) {
+        showToast('e-Retsept ma’lumoti yetarli emas', 'Kamida 4 ta belgili retsept kodini kiriting yoki fayl yuklang', 'error');
+        return;
+      }
+      const rxRef = code || ('FILE:' + fileLabel);
+      const pid = state.pendingRxProductId;
+      closeRxModal();
+      if (pid) addToCart(pid, 1, rxRef);
+    }
+
+    function closeRxModal() {
+      state.pendingRxProductId = null;
+      document.getElementById('rx-modal-backdrop').classList.add('hidden');
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(c => c.productId === productId);
+      if (idx === -1) return;
+      const prod = state.products.find(p => p.id === productId);
+      const maxStock = prod ? prod.stock : 99;
+      const next = state.cart[idx].quantity + delta;
+      if (next <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].quantity = Math.min(maxStock, next);
+      }
+      saveAllStorage();
+      updateHeaderBadges();
+      renderCartDrawerContent();
+      renderCurrentView();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(c => c.productId !== productId);
+      saveAllStorage();
+      updateHeaderBadges();
+      renderCartDrawerContent();
+      renderCurrentView();
+      showToast('Savatdan o‘chirildi', '', 'info');
+    }
+
+    function toggleWishlist(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (state.wishlist.includes(productId)) {
+        state.wishlist = state.wishlist.filter(id => id !== productId);
+        showToast('Sevimlilardan olib tashlandi', prod ? prod.name : '', 'info');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Sevimlilarga qo‘shildi', prod ? prod.name : '', 'success');
+      }
+      saveAllStorage();
+      updateHeaderBadges();
+      renderCurrentView();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('drawer-promo-input');
+      if (!input) return;
+      const code = input.value.trim().toUpperCase();
+      if (code === 'DORIXONA10') {
+        state.promo = { code: 'DORIXONA10', type: 'percent', value: 10 };
+        showToast('Promokod faollashtirildi!', '10% chegirma qo‘llanildi', 'success');
+      } else if (code === 'SALOMAT') {
+        state.promo = { code: 'SALOMAT', type: 'fixed', value: 25000 };
+        showToast('Promokod faollashtirildi!', "25 000 so'm chegirma qo‘llanildi", 'success');
+      } else {
+        showToast('Noto‘g‘ri promokod', "Sinab ko'ring: DORIXONA10 yoki SALOMAT", 'error');
+      }
+      updateHeaderBadges();
+      renderCartDrawerContent();
+    }
+
+    // -----------------------------------------------------------------------
+    // G. HEADER, NAVIGATION & DRAWER RENDERERS
+    // -----------------------------------------------------------------------
+    function updateHeaderBadges() {
+      const { totalItems, subtotal, discount } = getCartTotals();
+      document.getElementById('header-cart-count').textContent = totalItems;
+      document.getElementById('header-cart-total').textContent = subtotal > 0 ? formatUZS(subtotal - discount) : "0 so'm";
+      document.getElementById('drawer-cart-count').textContent = totalItems;
+
+      const wishBadge = document.getElementById('header-wishlist-badge');
+      const wishIcon = document.getElementById('header-wishlist-icon');
+      if (state.wishlist.length > 0) {
+        wishBadge.textContent = state.wishlist.length;
+        wishBadge.classList.remove('hidden');
+        if (wishIcon) wishIcon.classList.add('text-rose-500', 'fill-rose-500');
+      } else {
+        wishBadge.classList.add('hidden');
+        if (wishIcon) wishIcon.classList.remove('text-rose-500', 'fill-rose-500');
+      }
+
+      const avatar = document.getElementById('header-user-avatar');
+      const uName = document.getElementById('header-user-name');
+      const uSub = document.getElementById('header-user-sub');
+      if (state.user) {
+        avatar.innerHTML = state.user.name.charAt(0).toUpperCase();
+        uName.textContent = state.user.name.split(' ')[0];
+        uSub.textContent = 'Kabinet';
+      } else {
+        avatar.innerHTML = '<i data-lucide="user" class="w-4 h-4"></i>';
+        uName.textContent = 'Kirish';
+        uSub.textContent = 'Profil';
+      }
+
+      // Admin toggle styling
+      const adminBtn = document.getElementById('admin-toggle-btn');
+      const adminLabel = document.getElementById('t-adminPanel');
+      if (state.view === 'admin') {
+        adminBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-bold transition-all bg-amber-400 text-slate-950';
+        adminLabel.textContent = t('storefront');
+      } else {
+        adminBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-bold transition-all bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-700';
+        adminLabel.textContent = t('adminPanel');
+      }
+    }
+
+    function renderCategoryNav() {
+      const desktopNav = document.getElementById('desktop-category-nav');
+      const mobileGrid = document.getElementById('mobile-category-grid');
+      desktopNav.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.view === 'catalog' && state.selectedCategory === cat.id;
+        const cls = isActive
+          ? 'bg-emerald-600 text-white shadow-xs'
+          : cat.id === 'promotions'
+          ? 'text-rose-600 bg-rose-50/80 hover:bg-rose-100'
+          : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/60';
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${cls}">
+            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+            <span>${cat.name}</span>
+          </button>`;
+      }).join('');
+
+      mobileGrid.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="selectCategory('${cat.id}'); toggleMobileMenu(false);" class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-xs font-semibold text-slate-700">
+          <i data-lucide="${cat.icon}" class="w-4 h-4 text-emerald-600"></i>
+          <span class="truncate">${cat.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderLocations() {
+      const container = document.getElementById('location-options');
+      const mobileSel = document.getElementById('mobile-location-select');
+      container.innerHTML = LOCATIONS.map(loc => `
+        <button onclick="selectLocation('${loc}')" class="w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-emerald-50 ${state.location === loc ? 'text-emerald-700 font-bold bg-emerald-50/50' : 'text-slate-700'}">
+          <span>${loc}</span>
+          ${state.location === loc ? '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>' : ''}
+        </button>
+      `).join('');
+      mobileSel.innerHTML = LOCATIONS.map(loc => `<option value="${loc}" ${state.location === loc ? 'selected' : ''}>${loc}</option>`).join('');
+      document.getElementById('selected-location-label').textContent = state.location;
+    }
+
+    function selectLocation(loc) {
+      state.location = loc;
+      document.getElementById('location-dropdown').classList.add('hidden');
+      renderLocations();
+      lucide.createIcons();
+      showToast('Yetkazib berish hududi yangilandi', loc, 'info');
+    }
+
+    function toggleLocationDropdown() {
+      document.getElementById('location-dropdown').classList.toggle('hidden');
+    }
+
+    function toggleMobileMenu(force) {
+      const el = document.getElementById('mobile-menu-drawer');
+      if (typeof force === 'boolean') el.classList.toggle('hidden', !force);
+      else el.classList.toggle('hidden');
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.className = 'lang-btn px-2 py-0.5 rounded-md text-[11px] font-bold uppercase bg-emerald-500 text-white';
+        } else {
+          btn.className = 'lang-btn px-2 py-0.5 rounded-md text-[11px] font-bold uppercase text-emerald-300 hover:text-white';
+        }
+      });
+      document.getElementById('t-freeDeliveryTop').textContent = t('freeDeliveryTop');
+      document.getElementById('t-hotline').textContent = t('hotline');
+      document.getElementById('t-cart').textContent = t('cart');
+      updateHeaderBadges();
+      renderCurrentView();
+    }
+
+    function handleLiveSearch(query) {
+      state.searchQuery = query;
+      const dropdown = document.getElementById('search-suggestions-dropdown');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+      const matches = state.products.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.activeIngredient.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q)
+      ).slice(0, 5);
+
+      dropdown.classList.remove('hidden');
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">“${query}” bo‘yicha mahsulot topilmadi.</div>`;
+        return;
+      }
+      dropdown.innerHTML = `
+        <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 text-[11px] font-bold uppercase text-slate-400 flex justify-between">
+          <span>Topilgan dorilar (${matches.length})</span>
+          <button onclick="closeSearchDropdown(); navigateTo('catalog');" class="text-emerald-600 hover:underline">Barchasi →</button>
+        </div>
+        ${matches.map(item => `
+          <div onclick="closeSearchDropdown(); openProductModal('${item.id}');" class="flex items-center justify-between px-4 py-2.5 hover:bg-emerald-50/70 cursor-pointer border-b border-slate-50 last:border-0">
+            <div class="flex items-center gap-3 min-w-0">
+              ${getProductSVG(item, 'w-11 h-11 shrink-0')}
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-900 truncate">${item.name}</p>
+                <p class="text-[11px] text-slate-500 truncate">${item.activeIngredient} • ${item.brand}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0 ml-3">
+              <p class="text-xs font-extrabold text-emerald-700 tabular-nums">${formatUZS(item.price)}</p>
+              ${item.isPrescription ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Retsept bilan</span>' : ''}
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function closeSearchDropdown() {
+      document.getElementById('search-suggestions-dropdown').classList.add('hidden');
+    }
+
+    function openCartDrawer() {
+      renderCartDrawerContent();
+      document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+    }
+
+    function renderCartDrawerContent() {
+      const { items, subtotal, discount, deliveryFee, total } = getCartTotals();
+      const progEl = document.getElementById('drawer-delivery-progress');
+      const itemsEl = document.getElementById('drawer-cart-items');
+      const footEl = document.getElementById('drawer-cart-footer');
+
+      if (subtotal >= 200000) {
+        progEl.innerHTML = `<p class="text-xs font-bold text-emerald-800 flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Tabriklaymiz! Yetkazib berish BEPUL</p>`;
+      } else {
+        const pct = Math.min(100, (subtotal / 200000) * 100);
+        progEl.innerHTML = `
+          <div class="space-y-1.5">
+            <p class="text-xs text-emerald-900">Bepul yetkazib berishgacha yana <strong class="tabular-nums">${formatUZS(200000 - subtotal)}</strong> qoldi</p>
+            <div class="h-1.5 rounded-full bg-emerald-200/70 overflow-hidden">
+              <div style="width:${pct}%" class="h-full bg-emerald-600 rounded-full transition-all"></div>
+            </div>
+          </div>`;
+      }
+
+      if (items.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center space-y-3 py-12">
+            <i data-lucide="shopping-bag" class="w-12 h-12 text-slate-200"></i>
+            <p class="text-sm font-bold text-slate-800">Savatingiz hozircha bo‘sh</p>
+            <p class="text-xs text-slate-400 max-w-xs">Kerakli dori vositalari va vitaminlarni katalogdan tanlang</p>
+            <button onclick="closeCartDrawer(); selectCategory('all');" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Katalogni ko‘rish</button>
+          </div>`;
+        footEl.innerHTML = '';
+        lucide.createIcons();
+        return;
+      }
+
+      itemsEl.innerHTML = items.map(({ product, quantity, rxCode }) => `
+        <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+          ${getProductSVG(product, 'w-16 h-16 shrink-0')}
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-xs font-bold text-slate-900 line-clamp-2">${product.name}</h4>
+              <button onclick="removeFromCart('${product.id}')" class="text-slate-400 hover:text-rose-500">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            ${product.isPrescription ? `<span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">e-Retsept: ${rxCode || 'Tasdiqlangan'}</span>` : ''}
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-center bg-white rounded-xl border border-slate-200">
+                <button onclick="updateCartQty('${product.id}', -1)" class="p-1.5 text-slate-600 hover:text-emerald-600"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                <span class="px-2.5 text-xs font-bold tabular-nums">${quantity}</span>
+                <button onclick="updateCartQty('${product.id}', 1)" class="p-1.5 text-slate-600 hover:text-emerald-600"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+              </div>
+              <span class="text-xs font-extrabold text-slate-900 tabular-nums">${formatUZS(product.price * quantity)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      footEl.innerHTML = `
+        <div class="flex gap-2">
+          <input id="drawer-promo-input" type="text" value="${state.promo ? state.promo.code : ''}" placeholder="Promokod (DORIXONA10)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold uppercase" />
+          <button onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Qo‘llash</button>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-slate-500">
+            <span>Mahsulotlar:</span>
+            <span class="font-bold text-slate-800 tabular-nums">${formatUZS(subtotal)}</span>
+          </div>
+          ${discount > 0 ? `<div class="flex justify-between text-emerald-600 font-bold"><span>Chegirma (${state.promo.code}):</span><span class="tabular-nums">-${formatUZS(discount)}</span></div>` : ''}
+          <div class="flex justify-between text-slate-500">
+            <span>Yetkazib berish:</span>
+            <span class="font-bold text-emerald-700">${deliveryFee === 0 ? 'Bepul' : formatUZS(deliveryFee)}</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200/70">
+            <span>Jami:</span>
+            <span class="text-emerald-700 tabular-nums">${formatUZS(total)}</span>
+          </div>
+        </div>
+        <button onclick="closeCartDrawer(); navigateTo('checkout');" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition-all">
+          Buyurtmani rasmiylashtirish
+        </button>
+      `;
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // H. PRODUCT CARD & PRODUCT DETAILS MODAL RENDERERS
+    // -----------------------------------------------------------------------
+    function renderProductCard(product, listView = false) {
+      const isWish = state.wishlist.includes(product.id);
+      const inCart = state.cart.find(c => c.productId === product.id);
+
+      if (listView) {
+        return `
+          <div class="group bg-white rounded-3xl border border-slate-200/80 hover:border-emerald-300 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-2xs hover:shadow-xl transition-all">
+            <div class="flex items-center gap-5 w-full sm:w-auto">
+              <div onclick="openProductModal('${product.id}')" class="relative w-28 h-28 rounded-2xl bg-slate-50 flex items-center justify-center shrink-0 cursor-pointer">
+                ${getProductSVG(product, 'w-24 h-24')}
+                ${product.discountPercent ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-rose-500 text-white text-[11px] font-bold">-${product.discountPercent}%</span>` : ''}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">${product.brand} • ${product.country}</span>
+                  ${product.isPrescription ? `<span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">${t('rxBadge')}</span>` : ''}
+                </div>
+                <h3 onclick="openProductModal('${product.id}')" class="text-base font-bold text-slate-900 hover:text-emerald-700 cursor-pointer">${product.name}</h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-1">${product.subtitle}</p>
+                <div class="flex items-center gap-3 mt-2 text-xs text-slate-500">
+                  <span class="flex items-center gap-1 font-bold text-amber-500">★ ${product.rating} <span class="text-slate-400 font-normal">(${product.reviewCount})</span></span>
+                  <span>•</span>
+                  <span class="${product.stock > 0 ? 'text-emerald-600 font-semibold' : 'text-rose-500 font-semibold'}">${product.stock > 0 ? `${t('inStock')} (${product.stock})` : t('outOfStock')}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+              <div class="text-left sm:text-right">
+                ${product.oldPrice ? `<p class="text-xs text-slate-400 line-through tabular-nums">${formatUZS(product.oldPrice)}</p>` : ''}
+                <p class="text-lg font-extrabold text-slate-900 tabular-nums">${formatUZS(product.price)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleWishlist('${product.id}')" class="p-2.5 rounded-xl border border-slate-200 hover:bg-rose-50">
+                  <i data-lucide="heart" class="w-4 h-4 ${isWish ? 'fill-rose-500 text-rose-500' : 'text-slate-600'}"></i>
+                </button>
+                <button onclick="addToCart('${product.id}', 1)" ${product.stock <= 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>${inCart ? `Savatda (${inCart.quantity})` : t('addToCart')}</span>
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="group bg-white rounded-3xl border border-slate-200/80 hover:border-emerald-300 p-4 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+          <div>
+            <div class="relative h-48 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/60 flex items-center justify-center overflow-hidden mb-3.5">
+              <div onclick="openProductModal('${product.id}')" class="cursor-pointer group-hover:scale-105 transition-transform duration-300">
+                ${getProductSVG(product, 'w-36 h-36')}
+              </div>
+
+              <div class="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
+                ${product.discountPercent ? `<span class="px-2.5 py-1 rounded-xl bg-rose-500 text-white text-[11px] font-extrabold">-${product.discountPercent}%</span>` : ''}
+                ${product.isPrescription ? `<span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold">${t('rxBadge')}</span>` : ''}
+              </div>
+
+              <div class="absolute top-2.5 right-2.5 flex flex-col gap-1.5">
+                <button onclick="toggleWishlist('${product.id}')" class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white shadow-sm border border-slate-100 flex items-center justify-center transition-colors">
+                  <i data-lucide="heart" class="w-4 h-4 ${isWish ? 'fill-rose-500 text-rose-500' : 'text-slate-600'}"></i>
+                </button>
+                <button onclick="openProductModal('${product.id}')" class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-600 hover:text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-emerald-700 truncate max-w-[65%]">${product.brand} • ${product.country}</span>
+              <span class="flex items-center gap-1 font-bold text-slate-700">
+                <span class="text-amber-400">★</span> ${product.rating} <span class="text-slate-400 font-normal">(${product.reviewCount})</span>
+              </span>
+            </div>
+
+            <h3 onclick="openProductModal('${product.id}')" class="text-sm font-bold text-slate-900 hover:text-emerald-700 cursor-pointer line-clamp-2 min-h-[40px] leading-snug">
+              ${product.name}
+            </h3>
+            <p class="text-xs text-slate-500 line-clamp-1 mt-1">${product.subtitle}</p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
+            <div>
+              ${product.oldPrice
+                ? `<p class="text-xs text-slate-400 line-through tabular-nums">${formatUZS(product.oldPrice)}</p>`
+                : `<p class="text-[11px] font-semibold ${product.stock > 0 ? 'text-emerald-600' : 'text-rose-500'}">${product.stock > 0 ? t('inStock') : t('outOfStock')}</p>`}
+              <p class="text-base font-extrabold text-slate-900 tabular-nums">${formatUZS(product.price)}</p>
+            </div>
+
+            <button
+              onclick="addToCart('${product.id}', 1)"
+              ${product.stock <= 0 ? 'disabled' : ''}
+              class="px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 ${
+                inCart
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                  : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20'
+              } disabled:bg-slate-200 disabled:text-slate-400"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>${inCart ? `${inCart.quantity} ta` : t('addToCart')}</span>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function openProductModal(productId, activeTab = 'description') {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+      const backdrop = document.getElementById('quickview-modal-backdrop');
+      const box = document.getElementById('quickview-modal-content');
+
+      box.innerHTML = `
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="grid sm:grid-cols-12 gap-6 items-start">
+          <div class="sm:col-span-5 space-y-3">
+            <div class="h-60 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center">
+              ${getProductSVG(product, 'w-44 h-44')}
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900">
+              <strong>Ishlab chiqaruvchi:</strong> ${product.manufacturer} (${product.country})
+            </div>
+          </div>
+
+          <div class="sm:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${product.brand}</span>
+              <span class="text-xs font-bold text-amber-500">★ ${product.rating} (${product.reviewCount} sharh)</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${product.stock > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                ${product.stock > 0 ? `Mavjud: ${product.stock} dona` : 'Tugagan'}
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 leading-snug">${product.name}</h3>
+            <p class="text-xs text-slate-500">Faol modda: <strong class="text-slate-700">${product.activeIngredient}</strong></p>
+
+            ${product.isPrescription ? `
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-950 font-semibold">
+                ⚠️ Diqqat! Faqat shifokor retsepti (e-Retsept) asosida beriladi.
+              </div>` : ''}
+
+            <div class="flex items-baseline gap-2.5 pt-1">
+              <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${formatUZS(product.price)}</span>
+              ${product.oldPrice ? `<span class="text-sm text-slate-400 line-through tabular-nums">${formatUZS(product.oldPrice)}</span>` : ''}
+            </div>
+
+            <!-- Monograph Tabs -->
+            <div class="flex gap-1 border-b border-slate-100 pt-2 text-[11px] font-bold">
+              ${[
+                { id: 'description', label: 'Tavsif' },
+                { id: 'composition', label: 'Tarkibi' },
+                { id: 'usage', label: 'Qo‘llash' },
+                { id: 'contraindications', label: 'Qarshi ko‘rsatma' },
+              ].map(tb => `
+                <button onclick="openProductModal('${product.id}', '${tb.id}')" class="px-2.5 py-2 border-b-2 ${activeTab === tb.id ? 'border-emerald-600 text-emerald-700' : 'border-transparent text-slate-400'}">
+                  ${tb.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="text-xs text-slate-600 leading-relaxed min-h-[64px]">
+              ${product[activeTab] || product.description}
+            </div>
+
+            <div class="flex gap-2.5 pt-2">
+              <button onclick="closeProductModal(); addToCart('${product.id}', 1);" ${product.stock <= 0 ? 'disabled' : ''} class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md">
+                ${product.isPrescription ? 'e-Retsept bilan savatga qo‘shish' : 'Savatga qo‘shish'}
+              </button>
+              <button onclick="toggleWishlist('${product.id}'); openProductModal('${product.id}', '${activeTab}');" class="p-3 rounded-2xl border border-slate-200 hover:bg-rose-50">
+                <i data-lucide="heart" class="w-4 h-4 ${state.wishlist.includes(product.id) ? 'fill-rose-500 text-rose-500' : 'text-slate-600'}"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      backdrop.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById('quickview-modal-backdrop').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // I. NAVIGATION & VIEW ROUTER
+    // -----------------------------------------------------------------------
+    function navigateTo(view) {
+      state.view = view;
+      updateHeaderBadges();
+      renderCategoryNav();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      state.catalogPage = 1;
+      navigateTo('catalog');
+    }
+
+    function toggleAdminView() {
+      navigateTo(state.view === 'admin' ? 'home' : 'admin');
+    }
+
+    function openAccountOrAuth() {
+      if (state.user) {
+        navigateTo('account');
+      } else {
+        document.getElementById('auth-modal-backdrop').classList.remove('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal-backdrop').classList.add('hidden');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name-input').value.trim();
+      const phone = document.getElementById('auth-phone-input').value.trim();
+      state.user = {
+        name,
+        phone,
+        email: 'mijoz@dorixona.uz',
+        addresses: [
+          { title: 'Uy manzili', city: 'Toshkent sh.', street: 'Yunusobod tumani, 4-kvartal, 18-uy' },
+        ],
+      };
+      saveAllStorage();
+      closeAuthModal();
+      updateHeaderBadges();
+      showToast(`Xush kelibsiz, ${name}!`, 'Shaxsiy kabinetga muvaffaqiyatli kirdingiz', 'success');
+      if (state.view === 'account') renderCurrentView();
+    }
+
+    function openWishlistTab() {
+      if (!state.user) {
+        state.user = {
+          name: 'Azizbek Yusupov',
+          phone: '+998 (90) 123-45-67',
+          email: 'azizbek@dorixona.uz',
+          addresses: [{ title: 'Uy manzili', city: 'Toshkent sh.', street: 'Yunusobod tumani, 4-kvartal, 18-uy' }],
+        };
+        saveAllStorage();
+      }
+      state.accountTab = 'wishlist';
+      navigateTo('account');
+    }
+
+    // -----------------------------------------------------------------------
+    // J. VIEW 1: HOMEPAGE RENDERER
+    // -----------------------------------------------------------------------
+    function renderHomeView() {
+      const bestSellers = state.products.filter(p => p.isBestSeller).slice(0, 8);
+      const promoProducts = state.products.filter(p => p.discountPercent || p.isPromo).slice(0, 4);
+
+      return `
+        <div class="space-y-16 pb-20">
+          <!-- HERO BANNER -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-8 sm:p-12 lg:p-16 shadow-2xl shadow-emerald-950/15">
+              <div class="animate-glow absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-400 blur-3xl pointer-events-none"></div>
+              <div class="animate-glow absolute -bottom-32 left-1/4 w-96 h-96 rounded-full bg-teal-300 blur-3xl pointer-events-none"></div>
+
+              <div class="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-emerald-200 text-xs font-semibold">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span>${t('heroBadge')}</span>
+                  </div>
+
+                  <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
+                    ${t('heroTitle')}
+                  </h1>
+
+                  <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
+                    ${t('heroSubtitle')}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <button onclick="selectCategory('all')" class="px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-xl shadow-emerald-500/25 transition-all active:scale-95">
+                      <span>${t('shopNow')}</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="selectCategory('promotions')" class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold text-sm transition-all">
+                      ${t('viewCatalog')}
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+                    <div>
+                      <p class="text-2xl sm:text-3xl font-extrabold text-emerald-300">12 000+</p>
+                      <p class="text-xs text-emerald-100/80 mt-0.5">Original dorilar</p>
+                    </div>
+                    <div>
+                      <p class="text-2xl sm:text-3xl font-extrabold text-emerald-300">45 daq</p>
+                      <p class="text-xs text-emerald-100/80 mt-0.5">Tezkor yetkazish</p>
+                    </div>
+                    <div>
+                      <p class="text-2xl sm:text-3xl font-extrabold text-emerald-300">24/7</p>
+                      <p class="text-xs text-emerald-100/80 mt-0.5">Farmatsevt yordami</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Showcase Card -->
+                <div class="lg:col-span-5">
+                  <div class="animate-float bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 text-xs font-bold">KUN TAKLIFI • -15%</span>
+                      <span class="text-xs font-mono text-emerald-200">e-Retsept qo‘llab-quvvatlanadi</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3.5">
+                      ${bestSellers.slice(0, 2).map(prod => `
+                        <div onclick="openProductModal('${prod.id}')" class="bg-white rounded-2xl p-3.5 text-slate-900 cursor-pointer hover:scale-[1.03] transition-transform shadow-lg">
+                          <div class="h-24 flex items-center justify-center bg-slate-50 rounded-xl mb-2.5">
+                            ${getProductSVG(prod, 'w-20 h-20')}
+                          </div>
+                          <p class="text-xs font-bold line-clamp-1">${prod.name}</p>
+                          <p class="text-[11px] text-slate-500">${prod.brand}</p>
+                          <p class="text-xs font-extrabold text-emerald-700 mt-1.5 tabular-nums">${formatUZS(prod.price)}</p>
+                        </div>
+                      `).join('')}
+                    </div>
+
+                    <div class="mt-4 p-3.5 rounded-2xl bg-emerald-950/60 border border-emerald-400/20 flex items-center justify-between">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-300">
+                          <i data-lucide="truck" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                          <p class="text-xs font-bold text-white">Kuryer xizmati faol</p>
+                          <p class="text-[11px] text-emerald-200/80">${state.location}</p>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-extrabold">45 daq</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- POPULAR CATEGORIES -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-end justify-between mb-7">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Katalog</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${t('popularCategories')}</h2>
+              </div>
+              <button onclick="selectCategory('all')" class="text-sm font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                <span>Barchasini ko‘rish</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3.5">
+              ${CATEGORIES.map(cat => `
+                <button onclick="selectCategory('${cat.id}')" class="group bg-white rounded-3xl p-4 border border-slate-200/80 hover:border-emerald-300 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col items-center text-center">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center shadow-md mb-3 group-hover:scale-110 transition-transform">
+                    <i data-lucide="${cat.icon}" class="w-7 h-7"></i>
+                  </div>
+                  <h3 class="text-xs font-bold text-slate-800 group-hover:text-emerald-700 line-clamp-2 leading-snug">${cat.name}</h3>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- BEST-SELLING PRODUCTS -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-end justify-between mb-7">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Top tanlov</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${t('bestSellers')}</h2>
+              </div>
+              <button onclick="selectCategory('all')" class="text-sm font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                <span>Barcha dorilar</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${bestSellers.map(p => renderProductCard(p, false)).join('')}
+            </div>
+          </section>
+
+          <!-- SPECIAL OFFERS & COUNTDOWN -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="rounded-[2rem] bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 p-6 sm:p-10 text-white shadow-xl">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="space-y-2">
+                  <span class="inline-block px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold">CHEGIRMALAR HAFTALIGI</span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold">${t('specialOffers')}</h2>
+                  <p class="text-sm text-slate-300 max-w-2xl">
+                    Promokod <strong class="text-emerald-300">DORIXONA10</strong> orqali qo‘shimcha 10% chegirmaga ega bo‘ling.
+                  </p>
+                </div>
+
+                <!-- Live Countdown Boxes -->
+                <div class="flex items-center gap-3 shrink-0">
+                  <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex flex-col items-center justify-center">
+                    <span id="cd-hours" class="text-xl font-extrabold tabular-nums text-emerald-300">${String(state.countdown.hours).padStart(2, '0')}</span>
+                    <span class="text-[10px] uppercase text-slate-300">Soat</span>
+                  </div>
+                  <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex flex-col items-center justify-center">
+                    <span id="cd-minutes" class="text-xl font-extrabold tabular-nums text-emerald-300">${String(state.countdown.minutes).padStart(2, '0')}</span>
+                    <span class="text-[10px] uppercase text-slate-300">Daqiqa</span>
+                  </div>
+                  <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex flex-col items-center justify-center">
+                    <span id="cd-seconds" class="text-xl font-extrabold tabular-nums text-emerald-300">${String(state.countdown.seconds).padStart(2, '0')}</span>
+                    <span class="text-[10px] uppercase text-slate-300">Soniya</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8">
+                ${promoProducts.map(p => renderProductCard(p, false)).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- WHY CHOOSE US -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Ishonch va sifat</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${t('whyChooseUs')}</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${[
+                { icon: 'shield-check', title: '100% Original dorilar', desc: 'Faqat rasmiy distribyutorlar va sertifikatlangan zavodlardan keltiriladi.' },
+                { icon: 'clock', title: '45 daqiqada yetkazish', desc: 'Harorat rejimiga rioya qilgan holda tezkor kuryerlik xizmati.' },
+                { icon: 'credit-card', title: 'Qulay va xavfsiz to‘lov', desc: 'Payme, Click, Uzcard, Humo yoki kuryerga naqd pul orqali to‘lov.' },
+                { icon: 'stethoscope', title: '24/7 Farmatsevt maslahati', desc: 'Malakali provizorlarimiz kun-u tun bepul yordam beradi.' },
+              ].map(item => `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-md transition-shadow">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                    <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900 mb-1.5">${item.title}</h3>
+                  <p class="text-xs text-slate-500 leading-relaxed">${item.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- POPULAR PHARMACEUTICAL BRANDS -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-5">Mashhur farmatsevtika brendlari</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+              ${['Bayer', 'Sandoz', 'Solgar', 'Berlin-Chemie', 'Omron', 'La Roche-Posay', 'Reckitt', 'Roche'].map(brand => `
+                <button onclick="state.selectedCategory='all'; state.selectedBrands=['${brand}']; navigateTo('catalog');" class="bg-white hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 rounded-2xl py-4 px-3 text-center font-extrabold text-xs tracking-wide text-slate-700 hover:text-emerald-800 transition-all">
+                  ${brand.toUpperCase()}
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- CUSTOMER TESTIMONIALS & NEWSLETTER -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-2xs">
+              <h2 class="text-xl font-extrabold text-slate-900 mb-5">Mijozlarimiz fikrlari</h2>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+                  <div class="text-amber-400 text-xs">★★★★★</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">“Kechasi bolamning harorati ko‘tarilganda 35 daqiqada Nurofen yetkazib berishdi. Xizmat sifati juda yuqori!”</p>
+                  <p class="text-xs font-bold text-slate-900">Dilnoza Karimova <span class="text-emerald-600 font-normal">• Toshkent</span></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+                  <div class="text-amber-400 text-xs">★★★★★</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">“Omron tonometrni rasmiy 5 yillik kafolat taloni bilan oldim. Narxlari shahardagi dorixonalardan arzonroq.”</p>
+                  <p class="text-xs font-bold text-slate-900">Rustam Qodirov <span class="text-emerald-600 font-normal">• Toshkent</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-gradient-to-br from-emerald-600 to-teal-800 rounded-3xl p-6 sm:p-8 text-white flex flex-col justify-between shadow-lg">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">Bonus va yangiliklar</span>
+                <h3 class="text-2xl font-extrabold mt-3">10% chegirma promokodini oling</h3>
+                <p class="text-xs text-emerald-100 mt-2">Obuna bo‘ling va mavsumiy aksiyalar hamda foydali tibbiy maslahatlardan xabardor bo‘ling.</p>
+              </div>
+              <form onsubmit="event.preventDefault(); showToast('Obuna tasdiqlandi!', 'Promokodingiz: DORIXONA10', 'success');" class="mt-6 flex gap-2">
+                <input type="email" required placeholder="Email manzilingiz..." class="flex-1 px-4 py-3 rounded-2xl bg-white text-slate-900 text-xs font-medium focus:outline-none" />
+                <button type="submit" class="px-5 py-3 rounded-2xl bg-slate-950 hover:bg-slate-900 text-white text-xs font-bold shrink-0">Obuna bo‘lish</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // K. VIEW 2: FULL PRODUCT CATALOG RENDERER
+    // -----------------------------------------------------------------------
+    function getFilteredProducts() {
+      return state.products.filter(p => {
+        if (state.selectedCategory === 'promotions' && !p.isPromo && !p.discountPercent) return false;
+        if (state.selectedCategory !== 'all' && state.selectedCategory !== 'promotions' && p.category !== state.selectedCategory) return false;
+        if (state.searchQuery.trim()) {
+          const q = state.searchQuery.toLowerCase();
+          if (!p.name.toLowerCase().includes(q) && !p.activeIngredient.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q)) return false;
+        }
+        if (state.selectedBrands.length > 0 && !state.selectedBrands.includes(p.brand)) return false;
+        if (p.price > state.maxPrice) return false;
+        if (state.rxFilter === 'otc' && p.isPrescription) return false;
+        if (state.rxFilter === 'rx' && !p.isPrescription) return false;
+        if (state.inStockOnly && p.stock <= 0) return false;
+        return true;
+      }).sort((a, b) => {
+        if (state.sortBy === 'price-asc') return a.price - b.price;
+        if (state.sortBy === 'price-desc') return b.price - a.price;
+        if (state.sortBy === 'rating') return b.rating - a.rating;
+        return (b.isBestSeller ? 50 : 0) + b.reviewCount - ((a.isBestSeller ? 50 : 0) + a.reviewCount);
+      });
+    }
+
+    function toggleCatalogBrand(brand) {
+      state.catalogPage = 1;
+      if (state.selectedBrands.includes(brand)) {
+        state.selectedBrands = state.selectedBrands.filter(b => b !== brand);
+      } else {
+        state.selectedBrands.push(brand);
+      }
+      renderCurrentView();
+    }
+
+    function resetCatalogFilters() {
+      state.selectedCategory = 'all';
+      state.selectedBrands = [];
+      state.maxPrice = 1000000;
+      state.rxFilter = 'all';
+      state.inStockOnly = false;
+      state.searchQuery = '';
+      state.catalogPage = 1;
+      const dInput = document.getElementById('desktop-search-input');
+      if (dInput) dInput.value = '';
+      renderCurrentView();
+    }
+
+    function renderCatalogView() {
+      const filtered = getFilteredProducts();
+      const allBrands = Array.from(new Set(state.products.map(p => p.brand))).sort();
+      const perPage = 9;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      const paginated = filtered.slice((state.catalogPage - 1) * perPage, state.catalogPage * perPage);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-20">
+          <div class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+            <button onclick="navigateTo('home')" class="hover:text-emerald-600">Bosh sahifa</button>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            <span class="font-bold text-slate-900">Dori vositalari katalogi</span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- SIDEBAR FILTERS -->
+            <aside class="lg:col-span-3 bg-white rounded-3xl border border-slate-200/80 p-5 space-y-6 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-extrabold text-sm text-slate-900">
+                  <i data-lucide="filter" class="w-4 h-4 text-emerald-600"></i>
+                  <span>Filtrlar</span>
+                </div>
+                <button onclick="resetCatalogFilters()" class="text-xs font-semibold text-emerald-600 hover:underline">Tozalash</button>
+              </div>
+
+              <!-- Categories -->
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Toifalar</p>
+                ${CATEGORIES.map(cat => `
+                  <button onclick="selectCategory('${cat.id}')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between ${state.selectedCategory === cat.id ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-slate-600 hover:bg-slate-50'}">
+                    <span>${cat.name}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Max Price Slider -->
+              <div class="space-y-2 pt-4 border-t border-slate-100">
+                <div class="flex justify-between text-xs">
+                  <span class="font-bold uppercase text-slate-400">Maksimal narx</span>
+                  <span class="font-extrabold text-emerald-700 tabular-nums">${formatUZS(state.maxPrice)}</span>
+                </div>
+                <input type="range" min="50000" max="1000000" step="10000" value="${state.maxPrice}" onchange="state.maxPrice=Number(this.value); state.catalogPage=1; renderCurrentView();" class="w-full accent-emerald-600" />
+              </div>
+
+              <!-- Rx Filter -->
+              <div class="space-y-1.5 pt-4 border-t border-slate-100">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Berilish tartibi</p>
+                ${[
+                  { id: 'all', label: 'Barchasi' },
+                  { id: 'otc', label: 'Retseptsiz (Erkin)' },
+                  { id: 'rx', label: 'Retsept bilan (Rx)' },
+                ].map(opt => `
+                  <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer py-1">
+                    <input type="radio" name="rxFilter" ${state.rxFilter === opt.id ? 'checked' : ''} onchange="state.rxFilter='${opt.id}'; state.catalogPage=1; renderCurrentView();" class="accent-emerald-600" />
+                    <span>${opt.label}</span>
+                  </label>
+                `).join('')}
+              </div>
+
+              <!-- Brands -->
+              <div class="space-y-1.5 pt-4 border-t border-slate-100">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Brendlar</p>
+                <div class="max-h-40 overflow-y-auto space-y-1.5">
+                  ${allBrands.map(b => `
+                    <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                      <input type="checkbox" ${state.selectedBrands.includes(b) ? 'checked' : ''} onchange="toggleCatalogBrand('${b}')" class="rounded accent-emerald-600" />
+                      <span>${b}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100">
+                <label class="flex items-center justify-between text-xs font-semibold text-slate-800 cursor-pointer">
+                  <span>Faqat sotuvda mavjudlar</span>
+                  <input type="checkbox" ${state.inStockOnly ? 'checked' : ''} onchange="state.inStockOnly=this.checked; renderCurrentView();" class="w-4 h-4 accent-emerald-600" />
+                </label>
+              </div>
+            </aside>
+
+            <!-- CATALOG RESULTS -->
+            <div class="lg:col-span-9 space-y-5">
+              <div class="bg-white rounded-3xl border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+                <div>
+                  <h1 class="text-lg font-extrabold text-slate-900">${CATEGORIES.find(c => c.id === state.selectedCategory)?.name || 'Barcha mahsulotlar'}</h1>
+                  <p class="text-xs text-slate-500">${filtered.length} ta mahsulot topildi</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <select onchange="state.sortBy=this.value; renderCurrentView();" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800">
+                    <option value="popular" ${state.sortBy === 'popular' ? 'selected' : ''}>Ommabop</option>
+                    <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Arzonroq</option>
+                    <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Qimmatroq</option>
+                    <option value="rating" ${state.sortBy === 'rating' ? 'selected' : ''}>Yuqori reyting</option>
+                  </select>
+
+                  <div class="flex items-center bg-slate-100 p-1 rounded-xl">
+                    <button onclick="state.viewMode='grid'; renderCurrentView();" class="p-1.5 rounded-lg ${state.viewMode === 'grid' ? 'bg-white shadow-2xs text-emerald-600' : 'text-slate-500'}">
+                      <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="state.viewMode='list'; renderCurrentView();" class="p-1.5 rounded-lg ${state.viewMode === 'list' ? 'bg-white shadow-2xs text-emerald-600' : 'text-slate-500'}">
+                      <i data-lucide="list" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              ${paginated.length === 0 ? `
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center space-y-3">
+                  <h3 class="text-base font-bold text-slate-900">Hech qanday mahsulot topilmadi</h3>
+                  <p class="text-xs text-slate-500">Filtrlarni o‘zgartirib qayta urinib ko‘ring.</p>
+                  <button onclick="resetCatalogFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Filtrlarni tozalash</button>
+                </div>
+              ` : `
+                <div class="${state.viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5' : 'space-y-4'}">
+                  ${paginated.map(p => renderProductCard(p, state.viewMode === 'list')).join('')}
+                </div>
+              `}
+
+              ${totalPages > 1 ? `
+                <div class="flex items-center justify-center gap-2 pt-4">
+                  ${Array.from({ length: totalPages }).map((_, idx) => {
+                    const pg = idx + 1;
+                    return `<button onclick="state.catalogPage=${pg}; renderCurrentView(); window.scrollTo({top:0,behavior:'smooth'});" class="w-10 h-10 rounded-xl text-xs font-bold ${state.catalogPage === pg ? 'bg-emerald-600 text-white shadow-md' : 'bg-white border border-slate-200 text-slate-700'}">${pg}</button>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // L. VIEW 3: CHECKOUT PAGE RENDERER
+    // -----------------------------------------------------------------------
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const city = document.getElementById('chk-city').value;
+      const address = document.getElementById('chk-address').value.trim();
+      const deliveryMethod = document.querySelector('input[name="chk-delivery"]:checked').value;
+      const paymentMethod = document.querySelector('input[name="chk-payment"]:checked').value;
+
+      if (!name || phone.replace(/\D/g, '').length < 9 || !address) {
+        showToast('Ma’lumotlar to‘liq emas', 'Ism, telefon raqami va manzilni kiriting', 'error');
+        return;
+      }
+
+      const { items, subtotal, discount, deliveryFee, total } = getCartTotals();
+      const newOrder = {
+        id: 'DRX-2026-' + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toLocaleString('uz-UZ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        customerName: name,
+        phone,
+        city,
+        address,
+        deliveryMethod,
+        paymentMethod,
+        items: items.map(it => ({
+          productId: it.product.id,
+          name: it.product.name,
+          price: it.product.price,
+          quantity: it.quantity,
+        })),
+        subtotal,
+        discount,
+        deliveryFee,
+        total,
+        status: 'Yangi',
+      };
+
+      // Deduct real inventory stock
+      state.products = state.products.map(prod => {
+        const ordered = items.find(i => i.product.id === prod.id);
+        return ordered ? { ...prod, stock: Math.max(0, prod.stock - ordered.quantity) } : prod;
+      });
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      state.promo = null;
+      saveAllStorage();
+      updateHeaderBadges();
+      showToast('Buyurtma muvaffaqiyatli yaratildi!', `Buyurtma № ${newOrder.id}`, 'success');
+      state.accountTab = 'orders';
+      navigateTo('account');
+    }
+
+    function renderCheckoutView() {
+      const { items, totalItems, subtotal, discount, deliveryFee, total } = getCartTotals();
+      if (items.length === 0) {
+        return `
+          <div class="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
+            <i data-lucide="shopping-bag" class="w-12 h-12 text-slate-300 mx-auto"></i>
+            <h2 class="text-xl font-extrabold text-slate-900">Savatingiz bo‘sh</h2>
+            <p class="text-xs text-slate-500">Buyurtma berish uchun avval katalogdan mahsulot tanlang.</p>
+            <button onclick="selectCategory('all')" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold">Katalogga o‘tish</button>
+          </div>`;
+      }
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-20">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6">Buyurtmani rasmiylashtirish</h1>
+
+          <form onsubmit="handleCheckoutSubmit(event)" class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-4 shadow-2xs">
+                <h2 class="text-base font-extrabold text-slate-900">1. Qabul qiluvchi ma’lumotlari</h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">To‘liq ism-familiya *</label>
+                    <input id="chk-name" type="text" required value="${state.user ? state.user.name : ''}" placeholder="Azizbek Yusupov" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Telefon raqami *</label>
+                    <input id="chk-phone" type="tel" required value="${state.user ? state.user.phone : '+998 '}" placeholder="+998 (90) 123-45-67" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-4 shadow-2xs">
+                <h2 class="text-base font-extrabold text-slate-900">2. Yetkazib berish usuli va manzili</h2>
+                <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                  <label class="p-3.5 rounded-2xl border border-emerald-500 bg-emerald-50/50 flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="chk-delivery" value="express" checked class="accent-emerald-600" />
+                    <div>
+                      <p class="font-extrabold text-slate-900">Tezkor kuryer (45 daqiqa)</p>
+                      <p class="text-slate-500">Harorat rejimi bilan yetkazish</p>
+                    </div>
+                  </label>
+                  <label class="p-3.5 rounded-2xl border border-slate-200 flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="chk-delivery" value="pickup" class="accent-emerald-600" />
+                    <div>
+                      <p class="font-extrabold text-slate-900">Dorixonadan olib ketish</p>
+                      <p class="text-slate-500">15 daqiqada tayyor (Bepul)</p>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Shahar / Viloyat</label>
+                    <select id="chk-city" class="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                      <option value="Toshkent sh.">Toshkent sh.</option>
+                      <option value="Samarqand">Samarqand</option>
+                      <option value="Buxoro">Buxoro</option>
+                      <option value="Farg'ona">Farg'ona</option>
+                      <option value="Andijon">Andijon</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Tuman, ko‘cha, uy va xonadon *</label>
+                    <input id="chk-address" type="text" required value="${state.user && state.user.addresses[0] ? state.user.addresses[0].street : ''}" placeholder="Yunusobod tumani, 4-kvartal, 18-uy" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-4 shadow-2xs">
+                <h2 class="text-base font-extrabold text-slate-900">3. To‘lov usulini tanlang</h2>
+                <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                  <label class="p-4 rounded-2xl border border-emerald-500 bg-emerald-50/50 cursor-pointer flex items-center gap-2">
+                    <input type="radio" name="chk-payment" value="payme" checked class="accent-emerald-600" />
+                    <span class="font-extrabold text-slate-900">Payme</span>
+                  </label>
+                  <label class="p-4 rounded-2xl border border-slate-200 cursor-pointer flex items-center gap-2">
+                    <input type="radio" name="chk-payment" value="click" class="accent-emerald-600" />
+                    <span class="font-extrabold text-slate-900">Click Up</span>
+                  </label>
+                  <label class="p-4 rounded-2xl border border-slate-200 cursor-pointer flex items-center gap-2">
+                    <input type="radio" name="chk-payment" value="cash" class="accent-emerald-600" />
+                    <span class="font-extrabold text-slate-900">Naqd / Terminal</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 space-y-5 shadow-2xs sticky top-28">
+              <h2 class="text-base font-extrabold text-slate-900">Buyurtma tarkibi (${totalItems})</h2>
+              <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                ${items.map(({ product, quantity }) => `
+                  <div class="flex justify-between gap-3 text-xs">
+                    <span class="text-slate-700 font-semibold truncate">${product.name} × ${quantity}</span>
+                    <span class="font-extrabold text-slate-900 tabular-nums shrink-0">${formatUZS(product.price * quantity)}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="border-t border-slate-100 pt-4 space-y-2 text-xs">
+                <div class="flex justify-between text-slate-500"><span>Mahsulotlar:</span><span class="font-bold tabular-nums">${formatUZS(subtotal)}</span></div>
+                ${discount > 0 ? `<div class="flex justify-between text-emerald-600 font-bold"><span>Chegirma:</span><span class="tabular-nums">-${formatUZS(discount)}</span></div>` : ''}
+                <div class="flex justify-between text-slate-500"><span>Yetkazib berish:</span><span class="font-bold text-emerald-700">${deliveryFee === 0 ? 'Bepul' : formatUZS(deliveryFee)}</span></div>
+                <div class="flex justify-between text-lg font-extrabold text-slate-900 pt-3 border-t border-slate-100">
+                  <span>Jami to‘lov:</span>
+                  <span class="text-emerald-700 tabular-nums">${formatUZS(total)}</span>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition-all">
+                Buyurtmani tasdiqlash
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // M. VIEW 4: CUSTOMER ACCOUNT & ORDER TRACKER RENDERER
+    // -----------------------------------------------------------------------
+    function renderAccountView() {
+      const user = state.user || {
+        name: 'Azizbek Yusupov',
+        phone: '+998 (90) 123-45-67',
+        email: 'azizbek@dorixona.uz',
+        addresses: [{ title: 'Uy manzili', city: 'Toshkent sh.', street: 'Yunusobod tumani, 4-kvartal, 18-uy' }],
+      };
+      const wishProducts = state.products.filter(p => state.wishlist.includes(p.id));
+      const steps = ['Yangi', 'Tayyorlanmoqda', 'Kuryerda', 'Yetkazildi'];
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-20">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <aside class="lg:col-span-3 bg-white rounded-3xl border border-slate-200/80 p-5 space-y-5 shadow-2xs">
+              <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center">${user.name.charAt(0)}</div>
+                <div class="min-w-0">
+                  <p class="text-sm font-extrabold text-slate-900 truncate">${user.name}</p>
+                  <p class="text-xs text-emerald-600 font-semibold">${user.phone}</p>
+                </div>
+              </div>
+
+              <nav class="space-y-1">
+                ${[
+                  { id: 'orders', label: 'Buyurtmalarim', icon: 'package', count: state.orders.length },
+                  { id: 'wishlist', label: 'Sevimlilar', icon: 'heart', count: wishProducts.length },
+                  { id: 'addresses', label: 'Manzillarim', icon: 'map-pin', count: user.addresses.length },
+                ].map(tb => `
+                  <button onclick="state.accountTab='${tb.id}'; renderCurrentView();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold ${state.accountTab === tb.id ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-50'}">
+                    <span class="flex items-center gap-2.5"><i data-lucide="${tb.icon}" class="w-4 h-4"></i>${tb.label}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] ${state.accountTab === tb.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">${tb.count}</span>
+                  </button>
+                `).join('')}
+              </nav>
+
+              <button onclick="state.user=null; saveAllStorage(); updateHeaderBadges(); navigateTo('home'); showToast('Tizimdan chiqildi','','info');" class="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold text-rose-600 hover:bg-rose-50">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span>Chiqish</span>
+              </button>
+            </aside>
+
+            <div class="lg:col-span-9 space-y-5">
+              ${state.accountTab === 'orders' ? `
+                <h2 class="text-xl font-extrabold text-slate-900">Buyurtmalar tarixi va jonli kuzatuv</h2>
+                ${state.orders.map(order => {
+                  const stepIdx = steps.indexOf(order.status);
+                  return `
+                    <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-4 shadow-2xs">
+                      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                          <span class="text-xs text-slate-400">${order.date}</span>
+                          <h3 class="text-base font-extrabold text-slate-900">Buyurtma № ${order.id}</h3>
+                        </div>
+                        <div class="text-right">
+                          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">${order.status}</span>
+                          <p class="text-sm font-extrabold text-slate-900 mt-1 tabular-nums">${formatUZS(order.total)}</p>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-4 gap-2">
+                        ${steps.map((st, idx) => `
+                          <div class="space-y-1">
+                            <div class="h-2 rounded-full ${idx <= stepIdx ? 'bg-emerald-500' : 'bg-slate-100'}"></div>
+                            <p class="text-[11px] font-bold ${idx <= stepIdx ? 'text-emerald-700' : 'text-slate-400'}">${st}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                      <div class="text-xs text-slate-600 space-y-1">
+                        ${order.items.map(it => `<div class="flex justify-between"><span>${it.name} × ${it.quantity}</span><span class="font-bold tabular-nums">${formatUZS(it.price * it.quantity)}</span></div>`).join('')}
+                      </div>
+                    </div>`;
+                }).join('')}
+              ` : ''}
+
+              ${state.accountTab === 'wishlist' ? `
+                <h2 class="text-xl font-extrabold text-slate-900">Sevimli mahsulotlar (${wishProducts.length})</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  ${wishProducts.length ? wishProducts.map(p => renderProductCard(p, false)).join('') : '<p class="text-xs text-slate-500">Sevimlilar ro‘yxati bo‘sh.</p>'}
+                </div>
+              ` : ''}
+
+              ${state.accountTab === 'addresses' ? `
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-4">
+                  <h2 class="text-lg font-extrabold text-slate-900">Saqlangan manzillar</h2>
+                  ${user.addresses.map(a => `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                      <p class="text-xs font-extrabold text-emerald-700">${a.title}</p>
+                      <p class="text-xs text-slate-800 font-semibold mt-1">${a.city}, ${a.street}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // N. VIEW 5: ADMIN ERP DASHBOARD RENDERER
+    // -----------------------------------------------------------------------
+    function openAdminProductModal(productId = null) {
+      const backdrop = document.getElementById('admin-product-modal-backdrop');
+      if (productId) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        document.getElementById('admin-modal-title').textContent = 'Dorini tahrirlash';
+        document.getElementById('admin-prod-id').value = p.id;
+        document.getElementById('admin-prod-name').value = p.name;
+        document.getElementById('admin-prod-category').value = p.category;
+        document.getElementById('admin-prod-brand').value = p.brand;
+        document.getElementById('admin-prod-price').value = p.price;
+        document.getElementById('admin-prod-oldprice').value = p.oldPrice || '';
+        document.getElementById('admin-prod-stock').value = p.stock;
+        document.getElementById('admin-prod-rx').checked = p.isPrescription;
+      } else {
+        document.getElementById('admin-modal-title').textContent = 'Yangi dori qo‘shish';
+        document.getElementById('admin-prod-id').value = '';
+        document.getElementById('admin-prod-name').value = '';
+        document.getElementById('admin-prod-category').value = 'vitamins';
+        document.getElementById('admin-prod-brand').value = '';
+        document.getElementById('admin-prod-price').value = 85000;
+        document.getElementById('admin-prod-oldprice').value = '';
+        document.getElementById('admin-prod-stock').value = 30;
+        document.getElementById('admin-prod-rx').checked = false;
+      }
+      backdrop.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAdminProductModal() {
+      document.getElementById('admin-product-modal-backdrop').classList.add('hidden');
+    }
+
+    function handleAdminSaveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('admin-prod-id').value;
+      const name = document.getElementById('admin-prod-name').value.trim();
+      const category = document.getElementById('admin-prod-category').value;
+      const brand = document.getElementById('admin-prod-brand').value.trim();
+      const price = Number(document.getElementById('admin-prod-price').value);
+      const oldRaw = document.getElementById('admin-prod-oldprice').value;
+      const oldPrice = oldRaw ? Number(oldRaw) : undefined;
+      const stock = Number(document.getElementById('admin-prod-stock').value);
+      const isPrescription = document.getElementById('admin-prod-rx').checked;
+      const discountPercent = oldPrice && oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : undefined;
+
+      if (id) {
+        state.products = state.products.map(p =>
+          p.id === id ? { ...p, name, category, brand, price, oldPrice, discountPercent, stock, isPrescription } : p
+        );
+        showToast('Mahsulot yangilandi', name, 'success');
+      } else {
+        state.products.unshift({
+          id: 'p-' + Date.now(),
+          name,
+          subtitle: `${brand} • Sertifikatlangan dori vositasi`,
+          category,
+          brand,
+          manufacturer: brand + ' Pharmaceuticals',
+          country: 'O‘zbekiston',
+          price,
+          oldPrice,
+          discountPercent,
+          rating: 5.0,
+          reviewCount: 1,
+          stock,
+          isPrescription,
+          isBestSeller: true,
+          isPromo: Boolean(discountPercent),
+          packaging: 'box',
+          accent: '#10B981',
+          activeIngredient: name,
+          description: `${name} — sertifikatlangan farmatsevtika mahsuloti.`,
+          composition: name,
+          usage: 'Shifokor ko‘rsatmasi bo‘yicha qo‘llaniladi.',
+          contraindications: 'Individual sezuvchanlik.',
+          reviews: [],
+        });
+        showToast('Yangi dori qo‘shildi', name, 'success');
+      }
+
+      saveAllStorage();
+      closeAdminProductModal();
+      renderCurrentView();
+    }
+
+    function adminDeleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveAllStorage();
+      renderCurrentView();
+      showToast('Mahsulot o‘chirildi', '', 'info');
+    }
+
+    function adminUpdateOrderStatus(orderId, status) {
+      state.orders = state.orders.map(o => (o.id === orderId ? { ...o, status } : o));
+      saveAllStorage();
+      renderCurrentView();
+      showToast('Buyurtma holati yangilandi', `${orderId} → ${status}`, 'success');
+    }
+
+    function renderAdminView() {
+      const totalRevenue = state.orders.filter(o => o.status !== 'Bekor qilindi').reduce((s, o) => s + o.total, 0);
+      const lowStock = state.products.filter(p => p.stock < 25).length;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-20 space-y-6">
+          <div class="bg-slate-900 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">DORIXONA ERP & BOSHQARUV</span>
+              <h1 class="text-2xl font-extrabold mt-0.5">Administrator Boshqaruv Paneli</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${[
+                { id: 'analytics', label: 'Analitika', icon: 'bar-chart-3' },
+                { id: 'products', label: `Dorilar (${state.products.length})`, icon: 'pill' },
+                { id: 'orders', label: `Buyurtmalar (${state.orders.length})`, icon: 'package' },
+              ].map(tb => `
+                <button onclick="state.adminTab='${tb.id}'; renderCurrentView();" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold ${state.adminTab === tb.id ? 'bg-emerald-500 text-slate-950' : 'bg-white/10 text-white'}">
+                  <i data-lucide="${tb.icon}" class="w-4 h-4"></i>
+                  <span>${tb.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${state.adminTab === 'analytics' ? `
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80">
+                <p class="text-xs font-bold text-slate-400 uppercase">Umumiy tushum</p>
+                <p class="text-2xl font-extrabold text-emerald-700 mt-2 tabular-nums">${formatUZS(totalRevenue)}</p>
+              </div>
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80">
+                <p class="text-xs font-bold text-slate-400 uppercase">Jami buyurtmalar</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">${state.orders.length} ta</p>
+              </div>
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80">
+                <p class="text-xs font-bold text-slate-400 uppercase">Katalogdagi dorilar</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">${state.products.length} xil</p>
+              </div>
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80">
+                <p class="text-xs font-bold text-slate-400 uppercase">Kam qolgan zaxira</p>
+                <p class="text-2xl font-extrabold text-amber-600 mt-2 tabular-nums">${lowStock} ta</p>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminTab === 'products' ? `
+            <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-2xs">
+              <div class="p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                <h2 class="text-lg font-extrabold text-slate-900">Dori vositalari va ombor nazorati</h2>
+                <button onclick="openAdminProductModal()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Yangi dori qo‘shish</span>
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-400 border-b border-slate-100">
+                      <th class="py-3.5 px-5">Dori nomi</th>
+                      <th class="py-3.5 px-4">Brend</th>
+                      <th class="py-3.5 px-4">Narxi</th>
+                      <th class="py-3.5 px-4">Zaxira</th>
+                      <th class="py-3.5 px-4">Tartib</th>
+                      <th class="py-3.5 px-5 text-right">Amallar</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs">
+                    ${state.products.map(p => `
+                      <tr class="hover:bg-slate-50/70">
+                        <td class="py-3.5 px-5 font-bold text-slate-900">${p.name}</td>
+                        <td class="py-3.5 px-4 text-slate-600">${p.brand}</td>
+                        <td class="py-3.5 px-4 font-extrabold text-emerald-700 tabular-nums">${formatUZS(p.price)}</td>
+                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full font-bold ${p.stock < 20 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${p.stock} dona</span></td>
+                        <td class="py-3.5 px-4">${p.isPrescription ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Rx Retsept</span>' : 'Erkin'}</td>
+                        <td class="py-3.5 px-5 text-right space-x-1.5">
+                          <button onclick="openAdminProductModal('${p.id}')" class="p-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                          <button onclick="adminDeleteProduct('${p.id}')" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-700"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminTab === 'orders' ? `
+            <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-2xs">
+              <div class="p-6 border-b border-slate-100">
+                <h2 class="text-lg font-extrabold text-slate-900">Mijozlar buyurtmalari (${state.orders.length})</h2>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${state.orders.map(o => `
+                  <div class="p-6 flex flex-wrap items-center justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-extrabold text-slate-900">${o.id}</span>
+                        <span class="text-xs text-slate-400">${o.date}</span>
+                      </div>
+                      <p class="text-xs font-semibold text-slate-700">${o.customerName} • ${o.phone} • ${o.city}, ${o.address}</p>
+                      <p class="text-xs text-slate-500">${o.items.map(i => `${i.name} (${i.quantity})`).join(', ')}</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                      <span class="text-sm font-extrabold text-emerald-700 tabular-nums">${formatUZS(o.total)}</span>
+                      <select onchange="adminUpdateOrderStatus('${o.id}', this.value)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                        ${['Yangi', 'Tayyorlanmoqda', 'Kuryerda', 'Yetkazildi', 'Bekor qilindi'].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // O. MASTER VIEW DISPATCHER & INITIALIZATION
+    // -----------------------------------------------------------------------
+    function renderCurrentView() {
+      const mainEl = document.getElementById('app-main');
+      if (state.view === 'home') mainEl.innerHTML = renderHomeView();
+      else if (state.view === 'catalog') mainEl.innerHTML = renderCatalogView();
+      else if (state.view === 'checkout') mainEl.innerHTML = renderCheckoutView();
+      else if (state.view === 'account') mainEl.innerHTML = renderAccountView();
+      else if (state.view === 'admin') mainEl.innerHTML = renderAdminView();
+      lucide.createIcons();
+    }
+
+    // Live Countdown Tick
+    setInterval(() => {
+      if (state.countdown.seconds > 0) state.countdown.seconds--;
+      else if (state.countdown.minutes > 0) { state.countdown.minutes--; state.countdown.seconds = 59; }
+      else if (state.countdown.hours > 0) { state.countdown.hours--; state.countdown.minutes = 59; state.countdown.seconds = 59; }
+
+      const h = document.getElementById('cd-hours');
+      const m = document.getElementById('cd-minutes');
+      const s = document.getElementById('cd-seconds');
+      if (h) h.textContent = String(state.countdown.hours).padStart(2, '0');
+      if (m) m.textContent = String(state.countdown.minutes).padStart(2, '0');
+      if (s) s.textContent = String(state.countdown.seconds).padStart(2, '0');
+    }, 1000);
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLocations();
+      renderCategoryNav();
+      updateHeaderBadges();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
